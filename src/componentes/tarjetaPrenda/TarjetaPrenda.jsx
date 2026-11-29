@@ -1,6 +1,6 @@
 
 import "./tarjetaPrenda.css";
-import { useNavigate } from "react-router";
+import { useLocation } from "wouter";
 
 export default function TarjetaPrenda({
   prenda,
@@ -10,7 +10,7 @@ export default function TarjetaPrenda({
   menuAbierto = false,
   clickable = true,
 }) {
-  const navigate = useNavigate();
+  const [, navigate] = useLocation();
 
   return (
     <article

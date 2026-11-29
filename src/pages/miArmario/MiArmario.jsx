@@ -1,6 +1,6 @@
 
 import { useState, useEffect, useCallback } from "react";
-import { useLocation } from "react-router";
+import { useLocation } from "wouter";
 import axios from "axios";
 import "./miArmario.css";
 import "../../styles/variables.css";
@@ -18,7 +18,7 @@ const opcionesArmario = [
 ];
 
 export default function MiArmario() {
-    const location = useLocation();
+    const [location] = useLocation();
     const token = localStorage.getItem("token");
 
     const [seccionActiva, setSeccionActiva] = useState("publicaciones");
@@ -35,11 +35,11 @@ export default function MiArmario() {
     const [outfitCreado, setOutfitCreado] = useState(false);
 
     useEffect(() => {
-        if (location.state?.abrirPropuestas) {
+        if (history.state?.abrirPropuestas) {
             setSeccionActiva("publicaciones");
             setAbrirPropuestas(true);
         }
-    }, [location.state]);
+    }, [location]);
 
     useEffect(() => {
         axios.get("http://localhost:3000/api/outfits", {

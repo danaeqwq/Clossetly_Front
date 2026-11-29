@@ -1,5 +1,6 @@
+
 import { useState } from "react";
-import { BrowserRouter, Routes, Route, Navigate } from "react-router";
+import { Route, Switch, Redirect } from "wouter";
 
 import Header from "./componentes/header/Header";
 import Footer from "./componentes/footer/Footer";
@@ -32,83 +33,172 @@ import EditarEstilos from "./pages/miCuenta/editarEstilos/EditarEstilos";
 
 export default function App() {
     const [panelActivo, setPanelActivo] = useState(null);
+
+    // Estado compartido para la búsqueda de Header y Boutique
+    const [busqueda, setBusqueda] = useState("");
+
     const [usuario, setUsuario] = useState(() => {
         const usuarioGuardado = localStorage.getItem("usuario");
         const token = localStorage.getItem("token");
+
         return usuarioGuardado && token
             ? JSON.parse(usuarioGuardado)
             : null;
     });
+
     return (
-        <BrowserRouter>
-            <>
-                {usuario && (
-                    <>
-                        <Header
-                            onAbrirFiltros={() =>
-                                setPanelActivo(panelActivo === "filtros" ? null : "filtros")
-                            }
-                            onAlternarCarrito={() =>
-                                setPanelActivo(panelActivo === "carrito" ? null : "carrito")
-                            }
-                        />
-                        <NavBar />
-                    </>
-                )}
-                <main>
-                    <Routes>
-                        <Route
-                            path="/"
-                            element={
-                                usuario ? <Navigate to="/boutique" replace />: <Login setUsuario={setUsuario} />
-                            }
-                        />
-                        <Route path="/registro" element={usuario? <Navigate to="/boutique" replace />: <Registro />}/>
-                        <Route path="/olvidar-contraseña"element={<OlvidarContraseña />}/>
-                        <Route path="/verificar-codigo"element={<VerificarCodigo />}/>
-                        <Route path="/test-preferencias" element={<TestInicial />} />
+        <>
+            {usuario && (
+                <>
+                    <Header
+                        busqueda={busqueda}
+                        setBusqueda={setBusqueda}
+                        onAbrirFiltros={() =>
+                            setPanelActivo(
+                                panelActivo === "filtros" ? null : "filtros"
+                            )
+                        }
+                        onAlternarCarrito={() =>
+                            setPanelActivo(
+                                panelActivo === "carrito" ? null : "carrito"
+                            )
+                        }
+                    />
+                    <NavBar />
+                </>
+            )}
 
-                        {usuario ? (
-                            <>
-                                <Route path="/admin" element={<Admin />} />
-                                <Route path="/admin/usuarios" element={<GestionDeUsuario />} />
-                                <Route path="/admin/gestion-publicaciones" element={<GestionPublicaciones />} />
-                                <Route path="/admin/:seccion" element={<GestionSeccionPendiente />} />
-                                <Route
-                                    path="/boutique"
-                                    element={
-                                        <Boutique
-                                            filtrosAbiertos={panelActivo === "filtros"}
-                                            onCerrarFiltros={() => setPanelActivo(null)}
-                                        />
-                                    }
+            <main>
+                <Switch>
+                    <Route path="/">
+                        {usuario
+                            ? <Redirect to="/boutique" />
+                            : <Login setUsuario={setUsuario} />}
+                    </Route>
+
+                    <Route path="/registro">
+                        {usuario
+                            ? <Redirect to="/boutique" />
+                            : <Registro />}
+                    </Route>
+
+                    <Route path="/olvidar-contraseña">
+                        <OlvidarContraseña />
+                    </Route>
+
+                    <Route path="/verificar-codigo">
+                        <VerificarCodigo />
+                    </Route>
+
+                    <Route path="/test-preferencias">
+                        <TestInicial />
+                    </Route>
+
+                    {usuario ? (
+                        <>
+                            <Route path="/admin">
+                                <Admin />
+                            </Route>
+
+                            <Route path="/admin/usuarios">
+                                <GestionDeUsuario />
+                            </Route>
+
+                            <Route path="/admin/gestion-publicaciones">
+                                <GestionPublicaciones />
+                            </Route>
+
+                            <Route path="/admin/:seccion">
+                                {(params) => (
+                                    <GestionSeccionPendiente
+                                        seccion={params.seccion}
+                                    />
+                                )}
+                            </Route>
+
+                            <Route path="/boutique">
+                                <Boutique
+                                    busqueda={busqueda}
+                                    filtrosAbiertos={panelActivo === "filtros"}
+                                    onCerrarFiltros={() => setPanelActivo(null)}
                                 />
+                            </Route>
 
-                                <Route path="/explorar" element={<Explorar />} />
-                                <Route path="/mi-cuenta" element={<MiCuenta />} />
-                                <Route path="/guia-talle" element={<GuiaTalle />} />
-                                <Route path="/armario" element={<MiArmario />} />
-                                <Route path="/preguntas-frecuentes" element={<PreguntasFrecuentes />} />
-                                <Route path="/propuesta-intercambio" element={<PropuestaDeIntercambio />} />
-                                <Route path="/terminos-y-condiciones" element={<Terminos />} />
-                                <Route path="/detalles/prenda" element={<DetallePrenda />} />
-                                <Route path="/detalles/outfit/:id" element={<DetalleOutfit />} />
-                                <Route path="/detalles/venta/:id" element={<DetalleVenta />} />
-                                <Route path="/detalles/intercambio/:id" element={<DetalleInter />} />
-                                <Route path="/editar-perfil" element={<EditarPerfil setUsuario={setUsuario} />}/>
-                                <Route path="/editar-estilos" element={<EditarEstilos />} />
-                                <Route path="*" element={<Navigate to="/boutique" replace />} />
-                            </>
-                        ) : (
-                            <Route path="*" element={<Navigate to="/" replace />} />
-                        )}
-                    </Routes>
-                </main>
-                {usuario && panelActivo === "carrito" && (
-                    <Carrito onCerrar={() => setPanelActivo(null)} />
-                )}
-                {usuario && <Footer />}
-            </>
-        </BrowserRouter>
+                            <Route path="/explorar">
+                                <Explorar />
+                            </Route>
+
+                            <Route path="/mi-cuenta">
+                                <MiCuenta />
+                            </Route>
+
+                            <Route path="/guia-talle">
+                                <GuiaTalle />
+                            </Route>
+
+                            <Route path="/armario">
+                                <MiArmario />
+                            </Route>
+
+                            <Route path="/preguntas-frecuentes">
+                                <PreguntasFrecuentes />
+                            </Route>
+
+                            <Route path="/propuesta-intercambio">
+                                <PropuestaDeIntercambio />
+                            </Route>
+
+                            <Route path="/terminos-y-condiciones">
+                                <Terminos />
+                            </Route>
+
+                            <Route path="/detalles/prenda">
+                                <DetallePrenda />
+                            </Route>
+
+                            <Route path="/detalles/outfit/:id">
+                                {(params) => (
+                                    <DetalleOutfit id={params.id} />
+                                )}
+                            </Route>
+
+                            <Route path="/detalles/venta/:id">
+                                {(params) => (
+                                    <DetalleVenta id={params.id} />
+                                )}
+                            </Route>
+
+                            <Route path="/detalles/intercambio/:id">
+                                {(params) => (
+                                    <DetalleInter id={params.id} />
+                                )}
+                            </Route>
+
+                            <Route path="/editar-perfil">
+                                <EditarPerfil setUsuario={setUsuario} />
+                            </Route>
+
+                            <Route path="/editar-estilos">
+                                <EditarEstilos />
+                            </Route>
+
+                            <Route>
+                                <Redirect to="/boutique" />
+                            </Route>
+                        </>
+                    ) : (
+                        <Route>
+                            <Redirect to="/" />
+                        </Route>
+                    )}
+                </Switch>
+            </main>
+
+            {usuario && panelActivo === "carrito" && (
+                <Carrito onCerrar={() => setPanelActivo(null)} />
+            )}
+
+            {usuario && <Footer />}
+        </>
     );
 }

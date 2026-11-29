@@ -10,10 +10,10 @@ import Alert from "../../componentes/Alert/Alert";
 import ilustracion from "../../assets/Ilustracion__registro.svg";
 import Icono__ojo from "../../assets/Icono__ojo-cerrado.svg";
 import Icono__ojo_abierto from "../../assets/Icono__ojo-abierto.svg";
-import { useNavigate } from "react-router";
+import { useLocation } from "wouter";
 
 export default function Registro() {
-    const navigate = useNavigate();
+    const [, navigate] = useLocation();
     const [nombre, setNombre] = useState("");
     const [correo, setCorreo] = useState("");
     const [pass, setPass] = useState("");

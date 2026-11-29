@@ -1,5 +1,6 @@
+
 import { useState, useEffect } from "react";
-import { useNavigate, useLocation } from "react-router";
+import { useLocation } from "wouter";
 import axios from "axios";
 import "./boutique.css";
 import "../../styles/variables.css";
@@ -17,17 +18,18 @@ const filtrosBoutique = [
 ];
 
 export default function Boutique({
+    busqueda = "",
     filtrosAbiertos = false,
     onCerrarFiltros,
 }) {
-    const navigate = useNavigate();
-    const location = useLocation();
+    const [, navigate] = useLocation();
 
     const [filtro, setFiltro] = useState("todos");
     const [categoriasActivas, setCategoriasActivas] = useState([]);
     const [colores, setColores] = useState([]);
     const [tiposAceptados, setTiposAceptados] = useState([]);
     const [productos, setProductos] = useState([]);
+
     const [criterios, setCriterios] = useState({
         prenda: "",
         talle: "",
@@ -39,10 +41,10 @@ export default function Boutique({
         talleBuscado: "",
         ordenPrecio: "MAYOR MENOR",
     });
-    const parametros = new URLSearchParams(location.search);
-    const busqueda = (parametros.get("busqueda") || "").trim().toLowerCase();
+
     useEffect(() => {
         const token = localStorage.getItem("token");
+
         const params = {
             categoria: criterios.prenda,
             talle: criterios.talle,
@@ -53,16 +55,20 @@ export default function Boutique({
             colores,
             estilos: categoriasActivas,
         };
+
         if (filtro === "compra" || filtro === "todos") {
             params.ordenPrecio = criterios.ordenPrecio;
         }
+
         if (filtro === "intercambio" || filtro === "todos") {
             params.estadoMinimoAceptado = criterios.estadoMinimoAceptado;
             params.talleBuscado = criterios.talleBuscado;
             params.categoriasAceptadas = tiposAceptados;
         }
+
         const serializarParams = (params) => {
             const resultado = new URLSearchParams();
+
             Object.entries(params).forEach(([clave, valor]) => {
                 (Array.isArray(valor) ? valor : [valor]).forEach((item) => {
                     if (item !== "" && item !== null && item !== undefined) {
@@ -70,14 +76,17 @@ export default function Boutique({
                     }
                 });
             });
+
             return resultado.toString();
         };
+
         Promise.all([
             axios.get("http://localhost:3000/api/publicaciones/compra", {
-                headers: { Authorization: `Bearer ${token}`},
+                headers: { Authorization: `Bearer ${token}` },
                 params,
                 paramsSerializer: serializarParams,
             }),
+
             axios.get("http://localhost:3000/api/publicaciones/intercambio", {
                 headers: {
                     Authorization: `Bearer ${token}`
@@ -99,13 +108,18 @@ export default function Boutique({
                     navigate("/login");
                     return;
                 }
+
                 console.error("Error al obtener publicaciones:", error);
             });
 
     }, [filtro, criterios, colores, categoriasActivas, tiposAceptados, navigate]);
 
+    // Filtrar publicaciones según el texto ingresado en Header
+    const textoBusqueda = busqueda.trim().toLowerCase();
+
     const productosFiltrados = productos.filter((producto) => {
-        if (!busqueda) return true;
+        if (!textoBusqueda) return true;
+
         const textoProducto = `
             ${producto.nombre || ""}
             ${producto.descripcion || ""}
@@ -113,7 +127,8 @@ export default function Boutique({
             ${producto.categoria || ""}
             ${producto.marca || ""}
         `.toLowerCase();
-        return textoProducto.includes(busqueda);
+
+        return textoProducto.includes(textoBusqueda);
     });
 
     const abrirDetalle = (producto) => {
@@ -121,6 +136,7 @@ export default function Boutique({
             producto.tipo === "intercambio"
                 ? `/detalles/intercambio/${producto.id}`
                 : `/detalles/venta/${producto.id}`;
+
         navigate(ruta);
     };
 
@@ -191,8 +207,8 @@ export default function Boutique({
                         })
                     ) : (
                         <p className="Boutique__sinResultados">
-                            {busqueda
-                                ? `No encontramos publicaciones para "${parametros.get("busqueda")}".`
+                            {textoBusqueda
+                                ? `No encontramos publicaciones para "${busqueda.trim()}".`
                                 : "Todavía no hay publicaciones disponibles."}
                         </p>
                     )}

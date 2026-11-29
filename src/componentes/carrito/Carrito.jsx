@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import PanelDesplegable from "../panelDesplegable/PanelDesplegable";
-import { Link } from "react-router";
+import { Link } from "wouter";
 import Alert from "../Alert/Alert";
 
 import iconoWhatsapp from "../../assets/logo wsp mi armario.svg";
@@ -444,7 +444,7 @@ export default function Carrito({ onCerrar }) {
 
                 <Link
                     className="Carrito__ayuda"
-                    to="/preguntas-frecuentes"
+                    href="/preguntas-frecuentes"
                 >
                     ¿Cómo funcionan los estados del pedido?
                 </Link>
@@ -656,7 +656,7 @@ export default function Carrito({ onCerrar }) {
 
                     <Link
                         className="Carrito__seguir"
-                        to="/boutique"
+                        href="/boutique"
                     >
                         <span
                             className="material-symbols-outlined"

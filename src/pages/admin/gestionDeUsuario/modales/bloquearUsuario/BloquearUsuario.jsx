@@ -8,7 +8,7 @@ import "../../../../../styles/variables.css";
 
 import Modal from "../../../../../componentes/modal/Modal";
 import Boton from "../../../../../componentes/Boton/Boton";
-import Avatar from "../../../../../assets/userfoto.jpg";
+const Avatar = "http://localhost:3000/uploads/perfiles/fotoUsuario1.png";
 
 export default function BloquearUsuario({
     usuarioId,
@@ -119,6 +119,7 @@ export default function BloquearUsuario({
                             src={fotoPerfil}
                             alt={`Foto de perfil de ${usuario.nombre}`}
                             onError={(e) => {
+                                e.currentTarget.onerror = null;
                                 e.currentTarget.src = Avatar;
                             }}
                         />

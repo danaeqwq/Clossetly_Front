@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation } from "wouter";
 import axios from "axios";
 
 import "./Login.css";
@@ -17,7 +17,7 @@ export default function Login({ setUsuario }) {
     const [correo, setCorreo] = useState("");
     const [contraseña, setContraseña] = useState("");
     const [alerta, setAlerta] = useState(null);
-    const navigate = useNavigate();
+    const [, navigate] = useLocation();
 
     const iniciarSesion = (e) => {
         e.preventDefault();
@@ -100,7 +100,7 @@ export default function Login({ setUsuario }) {
                             onChange={(e) => setContraseña(e.target.value)}
                         />
 
-                        <Link to="/olvidar-contraseña" className="Login__enlace Login__enlace--olvido">
+                        <Link href="/olvidar-contraseña" className="Login__enlace Login__enlace--olvido">
                         ¿Se te olvidó la contraseña?
                         </Link>
 
@@ -112,7 +112,7 @@ export default function Login({ setUsuario }) {
                     </form>
 
                     <p className="Login__registro">
-                        ¿No tienes cuenta? <Link to="/registro" className="Login__enlace">
+                        ¿No tienes cuenta? <Link href="/registro" className="Login__enlace">
                             Regístrate
                         </Link>
                     </p>

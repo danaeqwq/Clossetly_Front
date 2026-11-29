@@ -1,5 +1,5 @@
 
-import { Link } from "react-router";
+import { Link } from "wouter";
 
 import "./footer.css";
 import "../../styles/global.css";
@@ -13,7 +13,7 @@ export default function Footer() {
       <div className="Footer__principal">
 
         <div className="Footer__marcaYLinks">
-          <Link className="Footer__marca" to="/boutique">
+          <Link className="Footer__marca" href="/boutique">
             Clossetly
           </Link>
 
@@ -21,11 +21,11 @@ export default function Footer() {
             className="Footer__links"
             aria-label="Enlaces del pie de página"
           >
-            <Link to="/armario">Mi armario</Link>
-            <Link to="/mi-cuenta">Mi cuenta</Link>
-            <Link to="/guia-talle">Guía de estilo</Link>
-            <Link to="/boutique">Boutique</Link>
-            <Link to="/explorar">Explorar</Link>
+            <Link href="/armario">Mi armario</Link>
+            <Link href="/mi-cuenta">Mi cuenta</Link>
+            <Link href="/guia-talle">Guía de estilo</Link>
+            <Link href="/boutique">Boutique</Link>
+            <Link href="/explorar">Explorar</Link>
           </nav>
         </div>
 
@@ -83,13 +83,13 @@ export default function Footer() {
         <span>© 2026 Clossetly. Todos los derechos</span>
 
         <div>
-          <Link to="/preguntas-frecuentes">
+          <Link href="/preguntas-frecuentes">
             Preguntas frecuentes
           </Link>
 
           <i />
 
-          <Link to="/terminos-y-condiciones">
+          <Link href="/terminos-y-condiciones">
             Terminos y condiciones
           </Link>
         </div>

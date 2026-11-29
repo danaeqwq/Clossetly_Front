@@ -3,7 +3,7 @@ import "../../../styles/global.css";
 import "../../../styles/variables.css";
 
 import { useState, useEffect, useRef } from "react";
-import { useNavigate } from "react-router";
+import { useLocation } from "wouter";
 import axios from "axios";
 
 import Boton from "../../../componentes/Boton/Boton";
@@ -12,7 +12,7 @@ import Alert from "../../../componentes/Alert/Alert";
 import Avatar from "../../../assets/userfoto.jpg";
 
 export default function EditarPerfil({ setUsuario: actualizarUsuario }) {
-    const navigate = useNavigate();
+    const [, navigate] = useLocation();
     const inputFoto = useRef(null);
     const token = localStorage.getItem("token");
 

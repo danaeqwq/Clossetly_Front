@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
+import { useLocation } from "wouter";
 import axios from "axios";
 import "./PrendasArmario.css";
 import TarjetaPrenda from "../../../componentes/tarjetaPrenda/TarjetaPrenda";
@@ -38,7 +38,7 @@ export default function PrendasArmario({
   onAccionesChange,
   onOutfitCreado,
 }) {
-  const navigate = useNavigate();
+  const [, navigate] = useLocation();
   const token = localStorage.getItem("token");
 
   const [prendas, setPrendas] = useState([]);

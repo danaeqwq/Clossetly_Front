@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
+import { useLocation } from "wouter";
 import "./PublicacionesArmario.css";
 import TarjetaVentaArmario from "../../../componentes/tarjetaVentaArmario/TarjetaVentaArmario";
 import TarjetaIntercambioArmario from "../../../componentes/tarjetaIntercambioArmario/TarjetaIntercambioArmario";
@@ -63,7 +63,7 @@ export default function PublicacionesArmario({
   abrirPropuestas = false,
   onPropuestasAbiertas,
 }) {
-  const navigate = useNavigate();
+  const [, navigate] = useLocation();
   const token = localStorage.getItem("token");
   const [publicacionesVenta, setPublicacionesVenta] = useState([]);
   const [publicacionesIntercambio, setPublicacionesIntercambio] =

@@ -5,14 +5,14 @@ import LineaM from "../../componentes/LineaM/LineaM"
 import Logo from "../../assets/Logo.svg"
 import { useState, useEffect } from "react"
 import axios from "axios"
-import { useNavigate } from "react-router"
+import { useLocation } from "wouter"
 
 export default function TestInicial() {
     const [preguntas, setPreguntas] = useState([])
     const [respuestas, setRespuestas] = useState({})
     const [cargando, setCargando] = useState(true)
 
-    const navigate = useNavigate()
+    const [, navigate] = useLocation()
 
     useEffect(() => {
         axios.get("http://localhost:3000/api/test-estilo/preguntas")

@@ -1,3 +1,4 @@
+
 import Modal from "../../../../../componentes/modal/Modal";
 import Select from "../../../../../componentes/select/Select";
 import "./crearPrenda.css";
@@ -19,6 +20,7 @@ const etiquetas = [
 
 export default function CrearPrenda({
   datos,
+  modoEdicion = false,
   categorias = [],
   talles = [],
   temporadas = [],
@@ -38,6 +40,7 @@ export default function CrearPrenda({
       evento.target.value = "";
       return;
     }
+
     const vistaPrevia = URL.createObjectURL(archivo);
     onCambiar("imagen", archivo);
     onCambiar("vistaPrevia", vistaPrevia);
@@ -46,21 +49,43 @@ export default function CrearPrenda({
 
   return (
     <Modal
-      titulo="Agregar Prenda"
-      descripcion="Completá la información para agregar una prenda a tu armario"
-      confirmar={{ texto: <>Siguiente paso <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span></>, onClick: onContinuar }}
-      cancelar={{ texto: "Salir sin guardar", icono: "logout", onClick: onClose }}
+      titulo={modoEdicion ? "Editar Prenda" : "Agregar Prenda"}
+      descripcion={
+        modoEdicion
+          ? "Modificá la información de tu prenda"
+          : "Completá la información para agregar una prenda a tu armario"
+      }
+      confirmar={{
+        texto: (
+          <>
+            Siguiente paso{" "}
+            <span className="material-symbols-outlined" aria-hidden="true">
+              arrow_forward
+            </span>
+          </>
+        ),
+        onClick: onContinuar,
+      }}
+      cancelar={{
+        texto: "Salir sin guardar",
+        icono: "logout",
+        onClick: onClose,
+      }}
       onClose={onClose}
     >
       <div className="AgregarPrenda">
         <div className="AgregarPrenda__tipos">
-          <span className="AgregarPrenda__tiposTitulo">Tipo de publicación:</span>
+          <span className="AgregarPrenda__tiposTitulo">
+            Tipo de publicación:
+          </span>
+
           <Select
             opciones={tiposPublicacion}
             seleccionada={datos.tipoPublicacion}
             onChange={(tipo) => onCambiar("tipoPublicacion", tipo)}
             ariaLabel="Tipo de publicación"
             className="AgregarPrenda__select"
+            disabled={modoEdicion}
           />
         </div>
 
@@ -73,6 +98,7 @@ export default function CrearPrenda({
                 accept="image/*"
                 onChange={seleccionarImagen}
               />
+
               {datos.vistaPrevia ? (
                 <img
                   src={datos.vistaPrevia}
@@ -87,8 +113,13 @@ export default function CrearPrenda({
                 </>
               )}
             </label>
+
             {datos.imagen && (
-              <button type="button" className="AgregarPrenda__quitarFoto" onClick={() => onCambiar("imagen", "")}>
+              <button
+                type="button"
+                className="AgregarPrenda__quitarFoto"
+                onClick={() => onCambiar("imagen", "")}
+              >
                 Quitar imagen
               </button>
             )}
@@ -97,35 +128,54 @@ export default function CrearPrenda({
           <div className="AgregarPrenda__formulario">
             <div className="AgregarPrenda__campo AgregarPrenda__campo--nombre">
               <label htmlFor="crear-prenda-nombre">Nombre</label>
+
               <input
                 id="crear-prenda-nombre"
                 value={datos.nombre}
                 maxLength={40}
-                onChange={(evento) => onCambiar("nombre", evento.target.value)}
+                onChange={(evento) =>
+                  onCambiar("nombre", evento.target.value)
+                }
                 placeholder="Ej: remera vintage"
               />
-              <span className="AgregarPrenda__contador">{datos.nombre.length}/40</span>
+
+              <span className="AgregarPrenda__contador">
+                {datos.nombre.length}/40
+              </span>
             </div>
 
             <div className="AgregarPrenda__campo AgregarPrenda__campo--descripcion">
-              <label htmlFor="crear-prenda-descripcion">Descripción</label>
+              <label htmlFor="crear-prenda-descripcion">
+                Descripción
+              </label>
+
               <input
                 id="crear-prenda-descripcion"
                 value={datos.descripcion}
-                onChange={(evento) => onCambiar("descripcion", evento.target.value)}
+                onChange={(evento) =>
+                  onCambiar("descripcion", evento.target.value)
+                }
                 placeholder="Contá algo sobre la prenda..."
               />
             </div>
 
             <div className="AgregarPrenda__privacidad">
               <span>Privacidad</span>
-              <span className="AgregarPrenda__publica">{datos.privacidad ? "Pública" : "Privada"}</span>
+
+              <span className="AgregarPrenda__publica">
+                {datos.privacidad ? "Pública" : "Privada"}
+              </span>
+
               <button
                 className={`AgregarPrenda__switch${datos.privacidad ? " AgregarPrenda__switch--activa" : ""}`}
                 type="button"
                 aria-pressed={datos.privacidad}
-                onClick={() => onCambiar("privacidad", !datos.privacidad)}
-              ><span /></button>
+                onClick={() =>
+                  onCambiar("privacidad", !datos.privacidad)
+                }
+              >
+                <span />
+              </button>
             </div>
 
             <div className="AgregarPrenda__etiquetas">
@@ -136,27 +186,36 @@ export default function CrearPrenda({
                   case "categoria":
                     opciones = categorias.map((item) => item.categoria);
                     break;
+
                   case "talle":
                     opciones = talles.map((item) => item.talla);
                     break;
+
                   case "temporada":
                     opciones = temporadas.map((item) => item.temporada);
                     break;
+
                   case "ocasion":
                     opciones = ocasiones.map((item) => item.ocacion);
                     break;
+
                   case "genero":
                     opciones = generos.map((item) => item.genero);
                     break;
+
                   case "estado":
                     opciones = estados.map((item) => item.estado_prenda);
                     break;
+
                   default:
                     opciones = [];
                 }
 
                 return (
-                  <label className="AgregarPrenda__etiqueta" key={etiqueta.campo}>
+                  <label
+                    className="AgregarPrenda__etiqueta"
+                    key={etiqueta.campo}
+                  >
                     <span>{etiqueta.nombre}</span>
 
                     <select
@@ -165,7 +224,9 @@ export default function CrearPrenda({
                         onCambiar(etiqueta.campo, evento.target.value)
                       }
                     >
-                      <option value="">{etiqueta.placeholder}</option>
+                      <option value="">
+                        {etiqueta.placeholder}
+                      </option>
 
                       {opciones.map((opcion) => (
                         <option key={opcion} value={opcion}>
@@ -185,8 +246,16 @@ export default function CrearPrenda({
                 );
               })}
             </div>
-            <span className="AgregarPrenda__ayuda">¿Qué significa cada estado de una prenda?</span>
-            {mensajeError && <p className="AgregarPrenda__error" role="alert">{mensajeError}</p>}
+
+            <span className="AgregarPrenda__ayuda">
+              ¿Qué significa cada estado de una prenda?
+            </span>
+
+            {mensajeError && (
+              <p className="AgregarPrenda__error" role="alert">
+                {mensajeError}
+              </p>
+            )}
           </div>
         </div>
       </div>

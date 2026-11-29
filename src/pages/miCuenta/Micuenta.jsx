@@ -1,7 +1,7 @@
 import "./Micuenta.css";
 import "../../styles/global.css";
 import "../../styles/variables.css";
-import { useNavigate } from "react-router";
+import { useLocation } from "wouter";
 import { useState, useEffect } from "react";
 import axios from "axios";
 import LineaM from "../../componentes/LineaM/LineaM";
@@ -9,7 +9,7 @@ import Boton from "../../componentes/Boton/Boton";
 import Avatar from "../../../../Back/uploads/perfiles/fotoUsuario1.png";
 
 export default function Micuenta() {
-    const navigate = useNavigate();
+    const [, navigate] = useLocation();
     const [usuario, setUsuario] = useState(null);
     const [estadisticas, setEstadisticas] = useState({
         publicaciones: 0,

@@ -1,5 +1,5 @@
 
-import { useLocation } from "react-router";
+import { useLocation } from "wouter";
 import "./DetallePrenda.css";
 import "../../styles/variables.css";
 import "../../styles/global.css";
@@ -7,8 +7,8 @@ import Ropa from "../../assets/Ropa__ejemplo.jpg";
 import Etiqueta from "../../assets/etiqueta.svg";
 
 export default function DetallePrenda() {
-    const location = useLocation();
-    const prenda = location.state?.prenda;
+    const [location] = useLocation();
+    const prenda = history.state?.prenda;
 
     const imagen = prenda?.imagen
         ? prenda.imagen.startsWith("http") ||

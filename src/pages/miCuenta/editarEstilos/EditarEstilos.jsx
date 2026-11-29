@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
-import { useNavigate } from "react-router";
+import { useLocation } from "wouter";
 import Agregar from "./modal/Agregar";
 import AgregarVibras from "./modal/AgregarVibras";
 import "./EditarEstilos.css";
@@ -67,7 +67,7 @@ export default function EditarEstilos() {
     const [modalEstilosAbierto, setModalEstilosAbierto] = useState(false);
     const [modalVibrasAbierto, setModalVibrasAbierto] = useState(false);
 
-    const navigate = useNavigate();
+    const [, navigate] = useLocation();
     const token = localStorage.getItem("token");
 
     useEffect(() => {

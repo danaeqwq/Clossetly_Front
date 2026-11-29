@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router";
+import { useLocation } from "wouter";
 import axios from "axios";
 
 import "./notificaciones.css";
@@ -9,7 +9,7 @@ import "../../styles/global.css";
 import PanelDesplegable from "../panelDesplegable/PanelDesplegable";
 
 export default function Notificaciones({ onClose, onCambioNotificaciones }) {
-    const navigate = useNavigate();
+    const [, navigate] = useLocation();
 
     const [notificaciones, setNotificaciones] = useState([]);
     const [cargando, setCargando] = useState(true);

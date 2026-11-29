@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router";
+import { useParams, useLocation } from "wouter";
 import axios from "axios";
 
 import "./DetalleVenta.css";
@@ -14,7 +14,7 @@ import iconoCuenta from "../../../assets/userfoto.jpg";
 
 export default function DetalleVenta() {
     const { id } = useParams();
-    const navigate = useNavigate();
+    const [, navigate] = useLocation();
 
     const [producto, setProducto] = useState(null);
     const [productos, setProductos] = useState([]);

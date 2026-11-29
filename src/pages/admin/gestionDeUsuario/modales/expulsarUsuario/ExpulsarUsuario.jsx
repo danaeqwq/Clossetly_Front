@@ -7,8 +7,9 @@ import "../../../../../styles/global.css";
 import "../../../../../styles/variables.css";
 import Modal from "../../../../../componentes/modal/Modal";
 import Boton from "../../../../../componentes/Boton/Boton";
-import Avatar from "../../../../../assets/userfoto.jpg";
 import Expulsar from "../../../../../assets/Expulsar.svg";
+
+const Avatar = "http://localhost:3000/uploads/perfiles/fotoUsuario1.png";
 
 export default function ExpulsarUsuario({ usuarioId, onClose, onExpulsado }) {
     const [usuario, setUsuario] = useState(null);
@@ -96,6 +97,10 @@ const handleExpulsar = () => {
                         className="ExpulsarUsuario__avatar"
                         src={fotoPerfil}
                         alt={`Foto de perfil de ${usuario?.nombre || "usuario"}`}
+                        onError={(e) => {
+                            e.currentTarget.onerror = null;
+                            e.currentTarget.src = Avatar;
+                        }}
                     />
 
                     <strong>

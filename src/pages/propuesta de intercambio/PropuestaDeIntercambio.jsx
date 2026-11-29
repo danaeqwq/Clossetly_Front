@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router";
+import { useLocation} from "wouter";
 import axios from "axios";
 
 import "../../styles/variables.css";
@@ -7,9 +7,8 @@ import "./propuestaDeIntercambio.css";
 import TarjetaPrenda from "../../componentes/tarjetaPrenda/TarjetaPrenda";
 
 export default function PropuestaDeIntercambio() {
-  const location = useLocation();
-  const navigate = useNavigate();
-  const producto = location.state?.producto;
+  const [, navigate] = useLocation();
+  const producto = history.state?.producto;
 
   const [prendasDisponibles, setPrendasDisponibles] = useState([]);
   const [prendaEnVista, setPrendaEnVista] = useState(null);
@@ -95,7 +94,7 @@ export default function PropuestaDeIntercambio() {
   };
 
   const cancelarPropuesta = () => {
-    navigate(-1);
+    history.back();
   };
 
   return (

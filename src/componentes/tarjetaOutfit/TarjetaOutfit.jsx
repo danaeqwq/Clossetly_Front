@@ -1,8 +1,8 @@
 import "./tarjetaOutfit.css";
-import { useNavigate } from "react-router";
+import { useLocation } from "wouter";
 
 export default function TarjetaOutfit({ outfit = {} }) {
-  const navigate = useNavigate();
+  const [, navigate] = useLocation();
 
   const obtenerImagen = (imagen) => {
     if (!imagen) return "";

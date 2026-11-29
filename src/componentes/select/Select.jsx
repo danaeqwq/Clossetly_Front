@@ -7,6 +7,7 @@ export default function Select({
   seleccionada,
   className = "",
   onChange,
+  disabled = false,
 }) {
   return (
     <div
@@ -24,6 +25,7 @@ export default function Select({
             type="button"
             key={opcion.valor}
             aria-pressed={Boolean(activa)}
+            disabled={disabled}
             onClick={() => onChange?.(opcion.valor)}
           >
             {opcion.icono && (

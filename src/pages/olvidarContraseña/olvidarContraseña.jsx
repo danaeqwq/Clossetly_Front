@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import { useNavigate } from "react-router";
+import { useLocation } from "wouter";
 import axios from "axios";
 
 import "./olvidarContraseña.css";
@@ -14,7 +14,7 @@ import Ilustracion__contraseña from "../../assets/Ilustracion__contraseña.svg"
 
 export default function OlvidarContraseña() {
 
-    const navigate = useNavigate();
+    const [, navigate] = useLocation();
 
     const [correo, setCorreo] = useState("");
     const [alerta, setAlerta] = useState(false);

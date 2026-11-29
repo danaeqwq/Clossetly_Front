@@ -1,6 +1,6 @@
 import "./Admin.css";
 import "../../styles/variables.css";
-import { Link } from "react-router";
+import { Link } from "wouter";
 
 const secciones = [
   { titulo: "Gestión de usuarios", descripcion: "Administra las cuentas y ayuda a mantener una comunidad segura.", icono: "manage_accounts", ruta: "/admin/usuarios" },
@@ -18,7 +18,7 @@ export default function Admin() {
       </header>
       <section className="Admin__secciones" aria-label="Secciones de administración">
         {secciones.map((seccion) => (
-          <Link className="Admin__tarjeta" to={seccion.ruta} key={seccion.titulo}>
+          <Link className="Admin__tarjeta" href={seccion.ruta} key={seccion.titulo}>
             <span className="Admin__icono material-symbols-outlined" aria-hidden="true">{seccion.icono}</span>
             <span className="Admin__seccionTexto">
               <span className="Admin__seccionTitulo">{seccion.titulo}</span>

@@ -1,4 +1,4 @@
-import { useParams } from "react-router";
+import { useParams } from "wouter";
 import "./Admin.css";
 import "../../styles/variables.css";
 

@@ -1,5 +1,5 @@
 
-import { NavLink } from "react-router";
+import { Link } from "wouter";
 
 import "./nav.css";
 import "../../styles/global.css";
@@ -13,9 +13,9 @@ import logo from "../../assets/logo nav.svg";
 
 function NavAdmin() {
   return (
-    <NavLink
-      to="/admin"
-      className={({ isActive }) =>
+    <Link
+      href="/admin"
+      className={(isActive) =>
         `Nav__enlace Nav__enlace--admin ${isActive ? "Nav__enlace--activo" : ""}`
       }
       data-label="Administración"
@@ -24,7 +24,7 @@ function NavAdmin() {
         admin_panel_settings
       </span>
       <span className="Nav__adminEtiqueta">Admin</span>
-    </NavLink>
+    </Link>
   );
 }
 
@@ -42,15 +42,15 @@ export default function Nav() {
   return (
     <nav className="Nav">
 
-      <NavLink
-        to="/boutique"
+      <Link
+        href="/boutique"
         className="Nav__enlace Nav__enlace--logo"
       >
         <img src={logo} alt="Clossetly" />
-      </NavLink>
+      </Link>
 
-      <NavLink
-        to="/guia-talle"
+      <Link
+        href="/guia-talle"
         className="Nav__enlace Nav__enlace--deshabilitado"
         data-label="Guía de estilo"
         onClick={(e) => e.preventDefault()}
@@ -58,20 +58,20 @@ export default function Nav() {
         tabIndex={-1}
     >
         <img src={iconTest} alt="" />
-    </NavLink>
+    </Link>
 
-      <NavLink
-        to="/boutique"
-        className={({ isActive }) =>
+      <Link
+        href="/boutique"
+        className={(isActive) =>
           `Nav__enlace ${isActive ? "Nav__enlace--activo" : ""}`
         }
         data-label="Boutique"
       >
         <img src={iconBoutique} alt="" />
-      </NavLink>
+      </Link>
 
-      <NavLink
-        to="/explorar"
+      <Link
+        href="/explorar"
         className="Nav__enlace Nav__enlace--deshabilitado"
         data-label="Explorar"
         onClick={(e) => e.preventDefault()}
@@ -79,27 +79,27 @@ export default function Nav() {
         tabIndex={-1}
     >
         <img src={iconExplorar} alt="" />
-    </NavLink>
+    </Link>
 
-      <NavLink
-        to="/armario"
-        className={({ isActive }) =>
+      <Link
+        href="/armario"
+        className={(isActive) =>
           `Nav__enlace ${isActive ? "Nav__enlace--activo" : ""}`
         }
         data-label="Mi armario"
       >
         <img src={iconMiArmario} alt="" />
-      </NavLink>
+      </Link>
 
-      <NavLink
-        to="/mi-cuenta"
-        className={({ isActive }) =>
+      <Link
+        href="/mi-cuenta"
+        className={(isActive) =>
           `Nav__enlace ${isActive ? "Nav__enlace--activo" : ""}`
         }
         data-label="Mi cuenta"
       >
         <img src={iconMiCuenta} alt="" />
-      </NavLink>
+      </Link>
 
       {esAdmin && <NavAdmin />}
 

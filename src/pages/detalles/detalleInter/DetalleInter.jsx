@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { useParams, useNavigate } from "react-router";
+import { useParams, useLocation } from "wouter";
 import axios from "axios";
 import "./DetalleInter.css";
 import "../../../styles/variables.css";
@@ -13,7 +13,7 @@ import Etiqueta from "../../../assets/etiqueta.svg";
 
 export default function DetalleInter() {
     const { id } = useParams();
-    const navigate = useNavigate();
+    const [, navigate] = useLocation();
     const [productos, setProductos] = useState([]);
     const [producto, setProducto] = useState(null);
     const [cargando, setCargando] = useState(true);

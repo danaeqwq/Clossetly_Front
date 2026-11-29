@@ -1,5 +1,5 @@
 import { useEffect,  useState } from "react";
-import { useNavigate } from "react-router";
+import { useLocation } from "wouter";
 import axios from "axios";
 import "./GestionPublicaciones.css";
 import "../../../styles/variables.css";
@@ -95,7 +95,7 @@ function TarjetaPublicacion({
 }
 
 export default function GestionPublicaciones() {
-  const navigate = useNavigate();
+  const [, navigate] = useLocation();
 
   const [publicaciones, setPublicaciones] = useState([]);
   const [filtroTipo, setFiltroTipo] = useState("todos");

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams } from "react-router";
+import { useParams } from "wouter";
 import axios from "axios";
 import "./DetalleOutfit.css";
 import "../../../styles/variables.css";

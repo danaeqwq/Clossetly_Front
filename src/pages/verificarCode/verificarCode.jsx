@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from "react";
-import { useLocation, useNavigate } from "react-router";
+import { useLocation} from "wouter";
 import axios from "axios";
 
 import "./verificarCode.css";
@@ -17,10 +17,9 @@ import Alert from "../../componentes/Alert/Alert";
 
 export default function VerificarCodigo() {
 
-    const location = useLocation();
-    const navigate = useNavigate();
+    const [, navigate] = useLocation();
 
-    const correo = location.state?.correo || "";
+    const correo = history.state?.correo || "";
 
     const [codigo, setCodigo] = useState(["", "", "", "", "", ""]);
     const [alerta, setAlerta] = useState(false);

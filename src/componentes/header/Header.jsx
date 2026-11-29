@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { useLocation, useNavigate } from "react-router";
+import { useLocation } from "wouter";
 import axios from "axios";
 import "./header.css";
 import "../../styles/global.css";
@@ -29,15 +29,16 @@ const nombresSeccion = {
 
 export default function Header({
     seccion = "Tu Armario virtual",
+    busqueda,
+    setBusqueda,
     onAbrirFiltros,
-    onAlternarCarrito
+    onAlternarCarrito,
 }) {
-    const { pathname, search } = useLocation();
-    const navigate = useNavigate();
+    const [location, navigate] = useLocation();
+    const pathname = location.split("?")[0];
 
     const [mostrarNotificaciones, setMostrarNotificaciones] = useState(false);
     const [cantidadNoLeidas, setCantidadNoLeidas] = useState(0);
-    const [busqueda, setBusqueda] = useState("");
     const [busquedaAbierta, setBusquedaAbierta] = useState(false);
     const [menuMovilAbierto, setMenuMovilAbierto] = useState(false);
     const [actualizarNotificaciones, setActualizarNotificaciones] = useState(0);
@@ -46,35 +47,22 @@ export default function Header({
     const mostrarCarrito = esBoutique || pathname.startsWith("/detalles/");
     const nombreSeccion = nombresSeccion[pathname] || seccion;
 
-    useEffect(() => {
-        if (pathname === "/boutique") {
-            const parametros = new URLSearchParams(search);
-            setBusqueda(parametros.get("busqueda") || "");
-        }
-    }, [pathname, search]);
-
     const buscar = (evento) => {
         evento.preventDefault();
 
-        const texto = busqueda.trim();
-
-        if (!texto) {
-            navigate("/boutique");
-            setBusquedaAbierta(false);
-            return;
-        }
-
-        navigate(`/boutique?busqueda=${encodeURIComponent(texto)}`);
+        navigate("/boutique");
         setBusquedaAbierta(false);
     };
 
     useEffect(() => {
         const cargarCantidadNoLeidas = () => {
             const token = localStorage.getItem("token");
+
             if (!token) {
                 setCantidadNoLeidas(0);
                 return;
             }
+
             axios.get("http://localhost:3000/api/notificaciones", {
                 headers: {
                     Authorization: `Bearer ${token}`,
@@ -129,18 +117,32 @@ export default function Header({
 
                     <input
                         id="Header-busqueda"
-                        type="search"
+                        type="text"
                         placeholder="Buscar prenda..."
                         value={busqueda}
                         onChange={(evento) => setBusqueda(evento.target.value)}
                     />
+
+                    {busqueda && (
+                        <button
+                            className="Header__buscadorIcono material-symbols-outlined"
+                            type="button"
+                            aria-label="Limpiar búsqueda"
+                            onClick={() => setBusqueda("")}
+                        >
+                            close
+                        </button>
+                    )}
 
                     <button
                         className="Header__buscadorIcono material-symbols-outlined"
                         type="submit"
                         aria-label="Buscar"
                         onClick={(evento) => {
-                            if (window.matchMedia("(max-width: 640px)").matches && !busquedaAbierta) {
+                            if (
+                                window.matchMedia("(max-width: 640px)").matches &&
+                                !busquedaAbierta
+                            ) {
                                 evento.preventDefault();
                                 setMenuMovilAbierto(false);
                                 setBusquedaAbierta(true);

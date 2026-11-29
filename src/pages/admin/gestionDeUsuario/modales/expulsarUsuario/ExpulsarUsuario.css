@@ -75,19 +75,57 @@
 }
 
 .ExpulsarUsuario__motivo {
-  margin-top: 5px;
-  padding: 12px 14px;
-  border: 1px solid var(--color-rosaEmpol);
-  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  width: 100%;
+  margin-top: 12px;
+  padding: 11px 12px 8px;
+  border: 1px solid color-mix(in srgb, var(--color-rosaEmpol) 75%, var(--color-blancaso));
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--color-rosaEmpol) 12%, var(--color-cremita));
   color: var(--color-carbon);
   font: 13px/1.35 var(--font-manrope);
 }
 
 .ExpulsarUsuario__motivo strong {
   display: block;
-  margin-bottom: 4px;
   color: var(--color-bordoVino);
-  font: 600 15px/1.2 var(--font-CormGaram);
+  font: 600 13px/1.2 var(--font-manrope);
+  letter-spacing: 0.01em;
+}
+
+.ExpulsarUsuario__motivo textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 11px 12px;
+  resize: vertical;
+  border: 1px solid color-mix(in srgb, var(--color-rosaEmpol) 65%, var(--color-bordoVino));
+  border-radius: 7px;
+  background: var(--color-blancaso);
+  color: var(--color-carbon);
+  font: 13px/1.45 var(--font-manrope);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+}
+
+.ExpulsarUsuario__motivo textarea::placeholder {
+  color: color-mix(in srgb, var(--color-carbon) 55%, var(--color-blancaso));
+}
+
+.ExpulsarUsuario__motivo textarea:focus {
+  outline: none;
+  border-color: var(--color-bordoVino);
+  background: #fff;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-bordoVino) 14%, transparent);
+}
+
+.ExpulsarUsuario__motivo span {
+  align-self: flex-end;
+  padding: 2px 7px;
+  border-radius: 999px;
+  color: var(--color-bordoVino);
+  background: color-mix(in srgb, var(--color-rosaEmpol) 24%, var(--color-cremita));
+  font: 11px/1.4 var(--font-manrope);
 }
 
 .ExpulsarUsuario__acciones {
