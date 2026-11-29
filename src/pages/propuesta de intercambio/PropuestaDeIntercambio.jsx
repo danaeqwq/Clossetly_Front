@@ -1,13 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { useLocation} from "wouter";
 import axios from "axios";
-
 import "../../styles/variables.css";
 import "./propuestaDeIntercambio.css";
 import TarjetaPrenda from "../../componentes/tarjetaPrenda/TarjetaPrenda";
 
 export default function PropuestaDeIntercambio() {
-  const [, navigate] = useLocation();
+  const [ navigate] = useLocation();
   const producto = history.state?.producto;
 
   const [prendasDisponibles, setPrendasDisponibles] = useState([]);
@@ -17,6 +16,7 @@ export default function PropuestaDeIntercambio() {
   const [enviando, setEnviando] = useState(false);
   const [error, setError] = useState("");
   const [propuestaEnviada, setPropuestaEnviada] = useState(false);
+  const prendasRef = useRef(null);
 
   useEffect(() => {
     if (!producto?.id) {
@@ -100,6 +100,7 @@ export default function PropuestaDeIntercambio() {
   return (
     <main className="Propuesta">
       <section
+        ref={prendasRef}
         className="Propuesta__intercambio"
         aria-label="Tu propuesta de intercambio"
       >
@@ -128,9 +129,8 @@ export default function PropuestaDeIntercambio() {
             />
 
             <span
-              className={`Propuesta__cambiar material-symbols-outlined ${
-                enviando ? "Propuesta__cambiar--girando" : ""
-              }`}
+              className={`Propuesta__cambiar material-symbols-outlined ${enviando ? "Propuesta__cambiar--girando" : ""
+                }`}
               aria-label="Intercambiar prendas"
             >
               autorenew
@@ -146,9 +146,9 @@ export default function PropuestaDeIntercambio() {
                 className="Propuesta__agregar"
                 type="button"
                 onClick={() =>
-                  document
-                    .querySelector(".Propuesta__disponibles")
-                    ?.scrollIntoView({ behavior: "smooth" })
+                  prendasRef.current?.scrollIntoView({
+                    behavior: "smooth",
+                  })
                 }
               >
                 <span className="material-symbols-outlined">add</span>
@@ -229,11 +229,10 @@ export default function PropuestaDeIntercambio() {
             ) : (
               prendasDisponibles.map((prenda) => (
                 <div
-                  className={`Propuesta__prenda ${
-                    prendaEnVista?.id === prenda.id
-                      ? "Propuesta__prenda--activa"
-                      : ""
-                  }`}
+                  className={`Propuesta__prenda ${prendaEnVista?.id === prenda.id
+                    ? "Propuesta__prenda--activa"
+                    : ""
+                    }`}
                   key={prenda.id}
                   onClick={() => setPrendaEnVista(prenda)}
                   role="button"
