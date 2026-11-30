@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { useLocation} from "wouter";
-import axios from "axios";
+import api from "../../config/axios";
 
 import "./verificarCode.css";
 import "../../styles/variables.css";
@@ -57,7 +57,7 @@ export default function VerificarCodigo() {
 
         setCargando(true);
 
-        axios.post("http://localhost:3000/api/recuperar-pass/verificar", {
+        api.post("/api/recuperar-pass/verificar", {
             correo: correo,
             codigo: codigoCompleto
         })
@@ -93,7 +93,7 @@ export default function VerificarCodigo() {
         }
 
         setCargando(true);
-        axios.post("http://localhost:3000/api/recuperar-pass/cambiar", {
+        api.post("/api/recuperar-pass/cambiar", {
             nuevaPass,
             confirmarPass
         }, {
@@ -121,7 +121,7 @@ export default function VerificarCodigo() {
 
     const reenviarCodigo = () => {
         if (segundos > 0 || cargando) return;
-        axios.post("http://localhost:3000/api/recuperar-pass", {
+        api.post("/api/recuperar-pass", {
             correo: correo
         })
             .then(() => {

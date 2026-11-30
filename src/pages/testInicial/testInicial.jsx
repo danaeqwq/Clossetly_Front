@@ -4,7 +4,7 @@ import Boton from "../../componentes/Boton/Boton"
 import LineaM from "../../componentes/LineaM/LineaM"
 import Logo from "../../assets/Logo.svg"
 import { useState, useEffect } from "react"
-import axios from "axios"
+import api from "../../config/axios"
 import { useLocation } from "wouter"
 
 export default function TestInicial() {
@@ -15,7 +15,7 @@ export default function TestInicial() {
     const [, navigate] = useLocation()
 
     useEffect(() => {
-        axios.get("http://localhost:3000/api/test-estilo/preguntas")
+        api.get("/api/test-estilo/preguntas")
             .then((respuesta) => {
                 setPreguntas(respuesta.data)
             })
@@ -62,7 +62,7 @@ export default function TestInicial() {
             return
         }
         
-        axios.post("http://localhost:3000/api/test-estilo/resultados", {
+        api.post("/api/test-estilo/resultados", {
             idUsuario: Number(idUsuario),
             respuestas: respuestasSeleccionadas
         })

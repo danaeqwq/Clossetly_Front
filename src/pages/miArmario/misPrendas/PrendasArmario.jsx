@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
-import axios from "axios";
+import api from "../../../config/axios";
 import "./PrendasArmario.css";
 import TarjetaPrenda from "../../../componentes/tarjetaPrenda/TarjetaPrenda";
 import CrearOutfit from "./mi modales/crear oufit/CrearOutfit";
@@ -64,8 +64,8 @@ export default function PrendasArmario({
   const [estilos, setEstilos] = useState([]);
 
   useEffect(() => {
-    axios
-      .get("http://localhost:3000/api/prendas", {
+    api
+      .get("/api/prendas", {
         headers: {
           Authorization: `Bearer ${token}`,
         },
@@ -273,7 +273,7 @@ export default function PrendasArmario({
 
   useEffect(() => {
     const obtenerFiltros = () => {
-      axios.get("http://localhost:3000/api/filtros", {
+      api.get("/api/filtros", {
           headers: {
             Authorization: `Bearer ${token}`,
           },
@@ -339,18 +339,18 @@ export default function PrendasArmario({
       headers: { Authorization: `Bearer ${token}` },
     };
 
-    axios.post("http://localhost:3000/api/prendas", formulario, config)
+    api.post("/api/prendas", formulario, config)
       .then((respuesta) => {
         const idPrenda = respuesta.data.id_prenda;
         const prendaGuardada = {
           ...borradorPrenda,
           ...datosAdicionales,
           id: idPrenda,
-          imagen: `http://localhost:3000${respuesta.data.imagen}`,
+          imagen: `${import.meta.env.VITE_API_URL}${respuesta.data.imagen}`,
         };
 
         if (datosAdicionales.tipoPublicacion === "venta") {
-          return axios.post("http://localhost:3000/api/publicaciones/compra",
+          return api.post("/api/publicaciones/compra",
               {
                 id_prenda: idPrenda,
                 stock: Number(borradorPrenda.stock),
@@ -393,8 +393,8 @@ export default function PrendasArmario({
             throw new Error("No se pudieron identificar las opciones del intercambio");
           }
 
-          return axios.post(
-              "http://localhost:3000/api/publicaciones/intercambio",
+          return api.post(
+              "/api/publicaciones/intercambio",
               {
                 id_prenda: idPrenda,
                 estado_MA: estadoId,
@@ -453,7 +453,7 @@ export default function PrendasArmario({
       formulario.append("imagen", borradorPrenda.imagen);
     }
 
-    axios.put(`http://localhost:3000/api/prendas/${prendaEnEdicion.id}`,
+    api.put(`/api/prendas/${prendaEnEdicion.id}`,
         formulario,
         { headers: { Authorization: `Bearer ${token}` } }
       )
@@ -482,7 +482,7 @@ export default function PrendasArmario({
 
   const confirmarEliminacion = () => {
     if (!prendaAEliminar) return;
-    axios.delete(`http://localhost:3000/api/prendas/${prendaAEliminar.id}`,
+    api.delete(`/api/prendas/${prendaAEliminar.id}`,
         { headers: { Authorization: `Bearer ${token}` } })
       .then((respuesta) => {
         console.log("Prenda eliminada correctamente:", respuesta.data);

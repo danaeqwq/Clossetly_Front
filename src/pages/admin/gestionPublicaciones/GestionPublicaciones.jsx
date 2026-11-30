@@ -1,6 +1,6 @@
 import { useEffect,  useState } from "react";
 import { useLocation } from "wouter";
-import axios from "axios";
+import api from "../../../config/axios";
 import "./GestionPublicaciones.css";
 import "../../../styles/variables.css";
 import "../../../styles/global.css";
@@ -113,8 +113,8 @@ export default function GestionPublicaciones() {
   useEffect(() => {
   setError("");
 
-  axios.get(
-    "http://localhost:3000/api/admin/publicaciones",
+  api.get(
+    "/api/admin/publicaciones",
     {
       headers: {
         Authorization: `Bearer ${token}`,
@@ -176,8 +176,8 @@ export default function GestionPublicaciones() {
     if (!publicacionSeleccionada) return;
     setEliminando(true);
     setErrorMotivo("");
-    axios.delete(
-      `http://localhost:3000/api/admin/publicaciones/${publicacionSeleccionada.id}`,
+    api.delete(
+      `/api/admin/publicaciones/${publicacionSeleccionada.id}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,

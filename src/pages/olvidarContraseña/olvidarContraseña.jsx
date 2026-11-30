@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import { useLocation } from "wouter";
-import axios from "axios";
+import api from "../../config/axios";
 
 import "./olvidarContraseña.css";
 
@@ -29,7 +29,7 @@ export default function OlvidarContraseña() {
             return;
         }
         setCargando(true);
-        axios.post("http://localhost:3000/api/recuperar-pass", {
+        api.post("/api/recuperar-pass", {
             correo: correo.trim()
         })
             .then(() => {

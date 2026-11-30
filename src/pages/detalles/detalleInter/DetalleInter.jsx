@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams, useLocation } from "wouter";
-import axios from "axios";
+import api from "../../../config/axios";
 import "./DetalleInter.css";
 import "../../../styles/variables.css";
 import "../../../styles/global.css";
@@ -25,8 +25,8 @@ export default function DetalleInter() {
             }
         };
         Promise.all([
-            axios.get(`http://localhost:3000/api/publicaciones/intercambio/${id}`, config),
-            axios.get("http://localhost:3000/api/publicaciones/intercambio", config),
+            api.get(`/api/publicaciones/intercambio/${id}`, config),
+            api.get("/api/publicaciones/intercambio", config),
         ])
             .then(([respuestaDetalle, respuestaProductos]) => {
                 setProducto(respuestaDetalle.data.publicacion);
@@ -72,7 +72,7 @@ export default function DetalleInter() {
                 <article className="DetalleInter__ficha">
                     <div className="DetalleInter__imagenMarco">
                         <img
-                            src={`http://localhost:3000${producto.imagen}`}
+                            src={`${import.meta.env.VITE_API_URL}${producto.imagen}`}
                             alt={producto.alt || producto.nombre}
                         />
                     </div>
@@ -87,7 +87,7 @@ export default function DetalleInter() {
                             <img
                                 src={
                                     producto.fotoPerfil
-                                        ? `http://localhost:3000${producto.fotoPerfil}`
+                                        ? `${import.meta.env.VITE_API_URL}${producto.fotoPerfil}`
                                         : iconoCuenta
                                 }
                                 alt=""

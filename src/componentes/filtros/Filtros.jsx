@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
+import api from "../../config/axios";
 
 import PanelDesplegable from "../panelDesplegable/PanelDesplegable";
 import Select from "../select/Select";
@@ -41,8 +41,8 @@ export default function Filtros({
 
   useEffect(() => {
     const token = localStorage.getItem("token");
-    axios
-        .get("http://localhost:3000/api/filtros", {
+    api
+        .get("/api/filtros", {
             headers: {
                 Authorization: `Bearer ${token}`
             }

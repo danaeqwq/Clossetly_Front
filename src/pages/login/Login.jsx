@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useLocation } from "wouter";
-import axios from "axios";
+import api from "../../config/axios";
 
 import "./Login.css";
 import "../../styles/variables.css";
@@ -35,7 +35,7 @@ export default function Login({ setUsuario }) {
             });
             return;
         }
-        axios.post("http://localhost:3000/api/login", {
+        api.post("/api/login", {
             correo: correo.trim(),
             pass: contraseña
         })

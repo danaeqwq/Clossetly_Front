@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../../../../../config/axios";
 
 import "./ExpulsarUsuario.css";
 import "../../../../../styles/global.css";
@@ -9,7 +9,7 @@ import Modal from "../../../../../componentes/modal/Modal";
 import Boton from "../../../../../componentes/Boton/Boton";
 import Expulsar from "../../../../../assets/Expulsar.svg";
 
-const Avatar = "http://localhost:3000/uploads/perfiles/fotoUsuario1.png";
+const Avatar = `${import.meta.env.VITE_API_URL}/uploads/perfiles/fotoUsuario1.png`;
 
 export default function ExpulsarUsuario({ usuarioId, onClose, onExpulsado }) {
     const [usuario, setUsuario] = useState(null);
@@ -20,7 +20,7 @@ export default function ExpulsarUsuario({ usuarioId, onClose, onExpulsado }) {
 
     useEffect(() => {
         const token = localStorage.getItem("token");
-        axios.get(`http://localhost:3000/api/admin/usuarios/${usuarioId}`, {
+        api.get(`/api/admin/usuarios/${usuarioId}`, {
             headers: {
                 Authorization: `Bearer ${token}`
             }
@@ -39,7 +39,7 @@ export default function ExpulsarUsuario({ usuarioId, onClose, onExpulsado }) {
     const fotoPerfil = usuario?.foto_perfil
         ? usuario.foto_perfil.startsWith("http")
             ? usuario.foto_perfil
-            : `http://localhost:3000/${usuario.foto_perfil.replace(/^\/+/, "")}`
+            : `${import.meta.env.VITE_API_URL}/${usuario.foto_perfil.replace(/^\/+/, "")}`
         : Avatar;
 
 
@@ -60,8 +60,8 @@ const handleExpulsar = () => {
     };
     setEnviando(true);
     setError("");
-    axios.delete(
-        `http://localhost:3000/api/admin/usuarios/${usuarioId}/expulsar`,
+    api.delete(
+        `/api/admin/usuarios/${usuarioId}/expulsar`,
         config
     )
     .then((respuesta) => {

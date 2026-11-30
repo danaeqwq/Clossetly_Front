@@ -1,6 +1,6 @@
 
 import { useState } from "react";
-import axios from "axios";
+import api from "../../../../../config/axios";
 import Modal from "../../../../../componentes/modal/Modal";
 import "./propuestasDeIntercambio.css";
 
@@ -26,8 +26,8 @@ export default function PropuestasDeIntercambio({
     setError("");
 
     try {
-      await axios.patch(
-        `http://localhost:3000/api/propuestas/${id}/estado`,
+      await api.patch(
+        `/api/propuestas/${id}/estado`,
         { decision },
         {
           headers: {

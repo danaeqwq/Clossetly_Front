@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { useParams } from "wouter";
-import axios from "axios";
+import api from "../../../config/axios";
 import "./DetalleOutfit.css";
 import "../../../styles/variables.css";
 import "../../../styles/global.css";
@@ -16,7 +16,7 @@ export default function DetalleOutfit() {
     useEffect(() => {
         const token = localStorage.getItem("token");
 
-        axios.get(`http://localhost:3000/api/outfits/${id}`, {
+        api.get(`/api/outfits/${id}`, {
             headers: {
                 Authorization: `Bearer ${token}`,
             },
@@ -41,7 +41,7 @@ export default function DetalleOutfit() {
         ) {
             return imagen;
         }
-        return `http://localhost:3000${imagen}`;
+        return `${import.meta.env.VITE_API_URL}${imagen}`;
     };
 
     if (cargando) {

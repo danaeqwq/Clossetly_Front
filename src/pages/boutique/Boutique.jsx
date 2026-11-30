@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
-import axios from "axios";
+import api from "../../config/axios";
 import "./boutique.css";
 import "../../styles/variables.css";
 import "../../styles/global.css";
@@ -81,13 +81,13 @@ export default function Boutique({
         };
 
         Promise.all([
-            axios.get("http://localhost:3000/api/publicaciones/compra", {
+            api.get("/api/publicaciones/compra", {
                 headers: { Authorization: `Bearer ${token}` },
                 params,
                 paramsSerializer: serializarParams,
             }),
 
-            axios.get("http://localhost:3000/api/publicaciones/intercambio", {
+            api.get("/api/publicaciones/intercambio", {
                 headers: {
                     Authorization: `Bearer ${token}`
                 },

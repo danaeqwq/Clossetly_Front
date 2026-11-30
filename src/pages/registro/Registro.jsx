@@ -2,7 +2,7 @@ import "./Registro.css";
 import "../../styles/variables.css";
 
 import { useState } from "react";
-import axios from "axios";
+import api from "../../config/axios";
 
 import CampoFormulario from "../../componentes/CampoFormulario/CampoFormulario";
 import Boton from "../../componentes/Boton/Boton";
@@ -85,7 +85,7 @@ export default function Registro() {
             return;
         }
 
-        axios.post("http://localhost:3000/api/registro", {
+        api.post("/api/registro", {
             nombre: nombre.trim(),
             correo: correo.trim(),
             pass,

@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
-import axios from "axios";
+import api from "../../config/axios";
 import "./header.css";
 import "../../styles/global.css";
 
@@ -63,7 +63,7 @@ export default function Header({
                 return;
             }
 
-            axios.get("http://localhost:3000/api/notificaciones", {
+            api.get("/api/notificaciones", {
                 headers: {
                     Authorization: `Bearer ${token}`,
                 },

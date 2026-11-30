@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { useLocation} from "wouter";
-import axios from "axios";
+import api from "../../config/axios";
 import "../../styles/variables.css";
 import "./propuestaDeIntercambio.css";
 import TarjetaPrenda from "../../componentes/tarjetaPrenda/TarjetaPrenda";
@@ -26,8 +26,8 @@ export default function PropuestaDeIntercambio() {
     }
 
     const token = localStorage.getItem("token");
-    axios.get(
-      `http://localhost:3000/api/prendas/disponibles-intercambio?publicacion=${producto.id}`,
+    api.get(
+      `/api/prendas/disponibles-intercambio?publicacion=${producto.id}`,
       {
         headers: {
           Authorization: `Bearer ${token}`,
@@ -65,8 +65,8 @@ export default function PropuestaDeIntercambio() {
     setEnviando(true);
     setError("");
 
-    axios.post(
-      "http://localhost:3000/api/propuestas",
+    api.post(
+      "/api/propuestas",
       {
         publicacion_intercambio: producto.id,
         prenda_ofrecida: prendaSeleccionada.id,
@@ -109,7 +109,7 @@ export default function PropuestaDeIntercambio() {
             <span className="Propuesta__avatar">
               {producto?.fotoPerfil && (
                 <img
-                  src={`http://localhost:3000${producto.fotoPerfil}`}
+                  src={`${import.meta.env.VITE_API_URL}${producto.fotoPerfil}`}
                   alt=""
                 />
               )}

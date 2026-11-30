@@ -4,7 +4,7 @@ import "../../../styles/variables.css";
 
 import { useState, useEffect, useRef } from "react";
 import { useLocation } from "wouter";
-import axios from "axios";
+import api from "../../../config/axios";
 
 import Boton from "../../../componentes/Boton/Boton";
 import LineaM from "../../../componentes/LineaM/LineaM";
@@ -67,7 +67,7 @@ export default function EditarPerfil({ setUsuario: actualizarUsuario }) {
 
     // Obtener datos del perfil
     useEffect(() => {
-        axios.get("http://localhost:3000/api/usuarios/mi-cuenta", {
+        api.get("/api/usuarios/mi-cuenta", {
             headers: {
                 Authorization: `Bearer ${token}`
             }
@@ -114,7 +114,7 @@ export default function EditarPerfil({ setUsuario: actualizarUsuario }) {
             datos.append("fotoPerfil", fotoSeleccionada);
         }
         setGuardando(true);
-        axios.put("http://localhost:3000/api/usuarios/mi-cuenta", datos, {
+        api.put("/api/usuarios/mi-cuenta", datos, {
             headers: {
                 Authorization: `Bearer ${token}`
             }
@@ -163,7 +163,7 @@ export default function EditarPerfil({ setUsuario: actualizarUsuario }) {
 
         setCambiandoContrasena(true);
 
-        axios.put("http://localhost:3000/api/usuarios/cambiar-contrasena", contrasenas, {
+        api.put("/api/usuarios/cambiar-contrasena", contrasenas, {
             headers: {
                 Authorization: `Bearer ${token}`
             }
@@ -219,7 +219,7 @@ export default function EditarPerfil({ setUsuario: actualizarUsuario }) {
 
         setEliminandoCuenta(true);
 
-        axios.delete("http://localhost:3000/api/usuarios/eliminar-cuenta", {
+        api.delete("/api/usuarios/eliminar-cuenta", {
             headers: {
                 Authorization: `Bearer ${token}`
             },
@@ -271,7 +271,7 @@ export default function EditarPerfil({ setUsuario: actualizarUsuario }) {
                             src={
                                 fotoPreview ||
                                 (usuario.foto_perfil
-                                    ? `http://localhost:3000${usuario.foto_perfil}`
+                                    ? `${import.meta.env.VITE_API_URL}${usuario.foto_perfil}`
                                     : Avatar)
                             }
                             alt={`Foto de perfil de ${usuario.nombre}`}

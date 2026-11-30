@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../../../../../config/axios";
 import Modal from "../../../../../componentes/modal/Modal";
 import "./gestionarVentas.css";
 import iconwsp from "../../../../../assets/logo wsp mi armario.svg";
@@ -21,8 +21,8 @@ export default function GestionarVentas({ idPublicacion, onClose, onSaved,}) {
       }
 
       try {
-        const respuesta = await axios.get(
-          "http://localhost:3000/api/ventas",
+        const respuesta = await api.get(
+          "/api/ventas",
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -112,8 +112,8 @@ export default function GestionarVentas({ idPublicacion, onClose, onSaved,}) {
     try {
       await Promise.all(
         ventasModificadas.map((venta) =>
-          axios.patch(
-            `http://localhost:3000/api/ventas/${venta.id}/estado`,
+          api.patch(
+            `/api/ventas/${venta.id}/estado`,
             {
               estado: venta.estado,
             },
@@ -186,7 +186,7 @@ export default function GestionarVentas({ idPublicacion, onClose, onSaved,}) {
                     src={
                       venta.avatar.startsWith("http")
                         ? venta.avatar
-                        : `http://localhost:3000${venta.avatar}`
+                        : `${import.meta.env.VITE_API_URL}${venta.avatar}`
                     }
                     alt=""
                   />

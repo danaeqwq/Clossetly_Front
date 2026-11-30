@@ -19,7 +19,7 @@ export default function TarjetaIntercambio({
     >
       <img
         className="TarjetaIntercambio__imagen"
-        src={`http://localhost:3000${producto.imagen}`}
+        src={`${import.meta.env.VITE_API_URL}${producto.imagen}`}
         alt={producto.nombre}
       />
 

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../../../config/axios";
 
 import "./GestionDeUsuario.css";
 import "../../../styles/global.css";
@@ -33,7 +33,7 @@ export default function GestionDeUsuario() {
         setCargando(true);
         setError("");
 
-        axios.get("http://localhost:3000/api/admin/usuarios", {
+        api.get("/api/admin/usuarios", {
             headers: {
                 Authorization: `Bearer ${token}`
             }

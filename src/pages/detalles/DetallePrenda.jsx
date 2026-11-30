@@ -15,7 +15,7 @@ export default function DetallePrenda() {
             prenda.imagen.startsWith("data:") ||
             prenda.imagen.startsWith("blob:")
             ? prenda.imagen
-            : `http://localhost:3000${prenda.imagen}`
+            : `${import.meta.env.VITE_API_URL}${prenda.imagen}`
         : Ropa;
 
     if (!prenda) {

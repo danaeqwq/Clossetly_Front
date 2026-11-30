@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
+import api from "../../config/axios";
 import PanelDesplegable from "../panelDesplegable/PanelDesplegable";
 import { Link } from "wouter";
 import Alert from "../Alert/Alert";
@@ -9,9 +9,9 @@ import ProductoCarrito from "./productoCarrito/ProductoCarrito";
 
 import "./carrito.css";
 
-const URL_BASE = "http://localhost:3000";
-const URL_PEDIDOS = `${URL_BASE}/api/pedidos`;
-const URL_PEDIDO_ITEMS = `${URL_BASE}/api/pedido-items`;
+const URL_BASE = import.meta.env.VITE_API_URL;
+const URL_PEDIDOS = "/api/pedidos";
+const URL_PEDIDO_ITEMS = "/api/pedido-items";
 
 const obtenerImagen = (imagen) => {
     if (!imagen) return null;
@@ -104,8 +104,8 @@ export default function Carrito({ onCerrar }) {
         };
 
         Promise.all([
-            axios.get(URL_PEDIDOS, config),
-            axios.get(URL_PEDIDO_ITEMS, config),
+            api.get(URL_PEDIDOS, config),
+            api.get(URL_PEDIDO_ITEMS, config),
         ])
             .then(([respuestaPedidos, respuestaItems]) => {
                 const pedidosRecibidos =
@@ -192,7 +192,7 @@ export default function Carrito({ onCerrar }) {
             ...actuales,
             productoId,
         ]);
-        axios.patch(
+        api.patch(
             `${URL_PEDIDO_ITEMS}/${productoId}`,
             {
                 cantidad: nuevaCantidad,
@@ -249,7 +249,7 @@ export default function Carrito({ onCerrar }) {
             ...actuales,
             productoId,
         ]);
-        axios.delete(
+        api.delete(
             `${URL_PEDIDO_ITEMS}/${productoId}`,
             config
         )
@@ -300,7 +300,7 @@ export default function Carrito({ onCerrar }) {
                     ...actuales,
                     idPedido,
                 ]);
-                axios.delete(`${URL_PEDIDOS}/${idPedido}`, config)
+                api.delete(`${URL_PEDIDOS}/${idPedido}`, config)
                     .then(() => {
                         setPedidos((actuales) =>
                             actuales.filter(
@@ -361,7 +361,7 @@ export default function Carrito({ onCerrar }) {
 
                 setLimpiando(true);
 
-                axios.delete(
+                api.delete(
                     `${URL_PEDIDOS}/limpiar`,
                     {
                         headers: {
@@ -400,7 +400,7 @@ export default function Carrito({ onCerrar }) {
         window.open(url, "_blank");
         if (pedido.estado) return;
         const token = localStorage.getItem("token");
-        axios.patch(
+        api.patch(
             `${URL_PEDIDOS}/${pedido.id}/contacto`,
             {},
             {

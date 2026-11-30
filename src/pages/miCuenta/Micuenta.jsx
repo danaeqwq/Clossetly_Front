@@ -3,7 +3,7 @@ import "../../styles/global.css";
 import "../../styles/variables.css";
 import { useLocation } from "wouter";
 import { useState, useEffect } from "react";
-import axios from "axios";
+import api from "../../config/axios";
 import LineaM from "../../componentes/LineaM/LineaM";
 import Boton from "../../componentes/Boton/Boton";
 import Avatar from "../../../../Back/uploads/perfiles/fotoUsuario1.png";
@@ -35,7 +35,7 @@ export default function Micuenta() {
     useEffect(() => {
         const token = localStorage.getItem("token");
 
-        axios.get("http://localhost:3000/api/usuarios/mi-cuenta", {
+        api.get("/api/usuarios/mi-cuenta", {
             headers: {
                 Authorization: `Bearer ${token}`
             }
@@ -82,7 +82,7 @@ export default function Micuenta() {
 
     // FOTO DE PERFIL
     const fotoPerfil = usuario.foto_perfil
-    ? `http://localhost:3000${usuario.foto_perfil}`
+    ? `${import.meta.env.VITE_API_URL}${usuario.foto_perfil}`
     : Avatar;
 
     return (

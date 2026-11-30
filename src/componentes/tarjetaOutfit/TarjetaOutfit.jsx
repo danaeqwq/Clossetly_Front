@@ -15,7 +15,7 @@ export default function TarjetaOutfit({ outfit = {} }) {
       return imagen;
     }
 
-    return `http://localhost:3000${imagen}`;
+    return `${import.meta.env.VITE_API_URL}${imagen}`;
   };
 
   const imagenes = (

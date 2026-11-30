@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import axios from "axios";
+import api from "../../../config/axios";
 import { useLocation } from "wouter";
 import Agregar from "./modal/Agregar";
 import AgregarVibras from "./modal/AgregarVibras";
@@ -71,7 +71,7 @@ export default function EditarEstilos() {
     const token = localStorage.getItem("token");
 
     useEffect(() => {
-        axios.get("http://localhost:3000/api/usuarios/mi-cuenta", {
+        api.get("/api/usuarios/mi-cuenta", {
             headers: {
                 Authorization: `Bearer ${token}`
             }
@@ -141,8 +141,8 @@ export default function EditarEstilos() {
             ? seleccionadaForzada
             : !preferencia.seleccionados.includes(elemento);
 
-        return axios.put(
-            "http://localhost:3000/api/usuarios/mi-cuenta/preferencias",
+        return api.put(
+            "/api/usuarios/mi-cuenta/preferencias",
             {
                 id_pregunta: preferencia.idPregunta,
                 opcion: elemento,

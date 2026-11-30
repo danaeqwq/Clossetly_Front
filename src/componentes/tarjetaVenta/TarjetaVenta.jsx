@@ -20,7 +20,7 @@ export default function TarjetaVenta({
     >
      <img
   className="TarjetaVenta__imagen"
-  src={`http://localhost:3000${producto.imagen}`}
+  src={`${import.meta.env.VITE_API_URL}${producto.imagen}`}
   alt={producto.nombre}
 />
 

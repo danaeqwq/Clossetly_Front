@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useLocation } from "wouter";
-import axios from "axios";
+import api from "../../../config/axios";
 
 import "./DetalleVenta.css";
 import "../../../styles/variables.css";
@@ -26,8 +26,8 @@ export default function DetalleVenta() {
             navigate("/login");
             return;
         }
-        axios.post(
-            "http://localhost:3000/api/pedido-items",
+        api.post(
+            "/api/pedido-items",
             {
                 idPublicacion: producto.id
             },
@@ -54,12 +54,12 @@ export default function DetalleVenta() {
         const token = localStorage.getItem("token");
 
         Promise.all([
-            axios.get(`http://localhost:3000/api/publicaciones/compra/${id}`, {
+            api.get(`/api/publicaciones/compra/${id}`, {
                 headers: {
                     Authorization: `Bearer ${token}`
                 }
             }),
-            axios.get("http://localhost:3000/api/publicaciones/compra", {
+            api.get("/api/publicaciones/compra", {
                 headers: {
                     Authorization: `Bearer ${token}`
                 }
@@ -112,7 +112,7 @@ export default function DetalleVenta() {
                 <article className="DetalleVenta__ficha">
                     <div className="DetalleVenta__imagenMarco">
                         <img
-                            src={`http://localhost:3000${producto.imagen}`}
+                            src={`${import.meta.env.VITE_API_URL}${producto.imagen}`}
                             alt={producto.alt || producto.nombre}
                         />
                     </div>
@@ -129,7 +129,7 @@ export default function DetalleVenta() {
                             <img
                                 src={
                                     producto.fotoPerfil
-                                        ? `http://localhost:3000${producto.fotoPerfil}`
+                                        ? `${import.meta.env.VITE_API_URL}${producto.fotoPerfil}`
                                         : iconoCuenta
                                 }
                                 alt=""

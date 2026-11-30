@@ -33,7 +33,7 @@ export default function TarjetaPrenda({
           prenda.imagen?.startsWith("blob:") ||
           prenda.imagen?.startsWith("http")
             ? prenda.imagen
-            : `http://localhost:3000${prenda.imagen}`
+            : `${import.meta.env.VITE_API_URL}${prenda.imagen}`
         }
         alt={prenda.alt}
       />

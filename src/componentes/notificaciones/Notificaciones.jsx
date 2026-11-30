@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
-import axios from "axios";
+import api from "../../config/axios";
 
 import "./notificaciones.css";
 import "../../styles/variables.css";
@@ -24,7 +24,7 @@ export default function Notificaciones({ onClose, onCambioNotificaciones }) {
                 return;
             }
 
-            axios.get("http://localhost:3000/api/notificaciones", {
+            api.get("/api/notificaciones", {
                 headers: {
                     Authorization: `Bearer ${token}`,
                 },
@@ -61,8 +61,8 @@ export default function Notificaciones({ onClose, onCambioNotificaciones }) {
         if (!notificacion || notificacion.leida) return;
         const token = localStorage.getItem("token");
 
-        axios.patch(
-            `http://localhost:3000/api/notificaciones/${id}/leida`,
+        api.patch(
+            `/api/notificaciones/${id}/leida`,
             {},
             {
                 headers: {
@@ -127,7 +127,7 @@ export default function Notificaciones({ onClose, onCambioNotificaciones }) {
         if (foto.startsWith("http") || foto.startsWith("data:") || foto.startsWith("blob:")) {
             return foto;
         }
-        return `http://localhost:3000/${foto.replace(/^\/+/, "")}`;
+        return `${import.meta.env.VITE_API_URL}/${foto.replace(/^\/+/, "")}`;
     };
 
     const obtenerEnlaceWhatsApp = (telefono) => {

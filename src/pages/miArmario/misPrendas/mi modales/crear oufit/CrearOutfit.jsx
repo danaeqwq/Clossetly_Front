@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
+import api from "../../../../../config/axios";
 import Modal from "../../../../../componentes/modal/Modal";
 import "./crearOutfit.css";
 
@@ -12,7 +12,7 @@ const prendasSinDuplicados = (lista = []) => (
 const obtenerImagen = (imagen) => {
   if (!imagen) return "";
   if (imagen.startsWith("http")) return imagen;
-  return `http://localhost:3000${imagen}`;
+  return `${import.meta.env.VITE_API_URL}${imagen}`;
 };
 
 export default function CrearOutfit({
@@ -53,7 +53,7 @@ export default function CrearOutfit({
 
   useEffect(() => {
     const token = localStorage.getItem("token");
-    axios.get("http://localhost:3000/api/filtros", {
+    api.get("/api/filtros", {
       headers: {
         Authorization: `Bearer ${token}`,
       },

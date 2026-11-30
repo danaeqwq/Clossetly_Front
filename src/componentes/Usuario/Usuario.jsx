@@ -15,7 +15,7 @@ export default function Usuario({
     const fotoPerfil = usuario.foto_perfil
         ? (usuario.foto_perfil.startsWith("http")
             ? usuario.foto_perfil
-            : `http://localhost:3000/${usuario.foto_perfil.replace(/^\/+/, "")}`)
+            : `${import.meta.env.VITE_API_URL}/${usuario.foto_perfil.replace(/^\/+/, "")}`)
         : Avatar;
 
     return (

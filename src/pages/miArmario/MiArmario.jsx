@@ -1,7 +1,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { useLocation } from "wouter";
-import axios from "axios";
+import api from "../../config/axios";
 import "./miArmario.css";
 import "../../styles/variables.css";
 import Select from "../../componentes/select/Select";
@@ -42,7 +42,7 @@ export default function MiArmario() {
     }, [location]);
 
     useEffect(() => {
-        axios.get("http://localhost:3000/api/outfits", {
+        api.get("/api/outfits", {
             headers: {
                 Authorization: `Bearer ${token}`,
             },
@@ -99,8 +99,8 @@ export default function MiArmario() {
     const crearOutfit = datos => {
         const datosBackend = obtenerDatosOutfit(datos);
 
-        axios.post(
-            "http://localhost:3000/api/outfits",
+        api.post(
+            "/api/outfits",
             datosBackend,
             {
                 headers: {
@@ -127,8 +127,8 @@ export default function MiArmario() {
     const editarOutfit = datos => {
         const datosBackend = obtenerDatosOutfit(datos);
         const id = outfitEnEdicion.id;
-        axios.put(
-            `http://localhost:3000/api/outfits/${id}`,
+        api.put(
+            `/api/outfits/${id}`,
             datosBackend,
             {
                 headers: {
@@ -157,8 +157,8 @@ export default function MiArmario() {
 
     // ELIMINAR OUTFIT
     const eliminarOutfit = id => {
-        axios.delete(
-            `http://localhost:3000/api/outfits/${id}`,
+        api.delete(
+            `/api/outfits/${id}`,
             {
                 headers: {
                     Authorization: `Bearer ${token}`,

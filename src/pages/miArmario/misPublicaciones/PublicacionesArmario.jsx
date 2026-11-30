@@ -1,4 +1,4 @@
-import axios from "axios";
+import api from "../../../config/axios";
 import { useEffect, useState } from "react";
 import { useLocation } from "wouter";
 import "./PublicacionesArmario.css";
@@ -92,12 +92,12 @@ export default function PublicacionesArmario({
     };
 
     Promise.all([
-      axios.get(
-        "http://localhost:3000/api/publicaciones/compra/mis",
+      api.get(
+        "/api/publicaciones/compra/mis",
         config
       ),
-      axios.get(
-        "http://localhost:3000/api/ventas/contadores",
+      api.get(
+        "/api/ventas/contadores",
         config
       ),
     ])
@@ -113,7 +113,7 @@ export default function PublicacionesArmario({
             ...p,
             imagen: p.imagen?.startsWith("http")
               ? p.imagen
-              : `http://localhost:3000${p.imagen}`,
+              : `${import.meta.env.VITE_API_URL}${p.imagen}`,
             solicitudes: [
               ...Array(
                 Number(contador?.solicitudesPendientes || 0)
@@ -145,9 +145,9 @@ export default function PublicacionesArmario({
   const [estilos, setEstilos] = useState([]);
 
   const cargarPropuestas = (publicaciones) => {
-    return axios
+    return api
       .get(
-        "http://localhost:3000/api/propuestas/recibidas",
+        "/api/propuestas/recibidas",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -161,7 +161,7 @@ export default function PublicacionesArmario({
         const propuestas = datos.map((propuesta) => {
           const imagen = propuesta.imagen_ofrecida?.startsWith("http")
             ? propuesta.imagen_ofrecida
-            : `http://localhost:3000${propuesta.imagen_ofrecida || ""}`;
+            : `${import.meta.env.VITE_API_URL}${propuesta.imagen_ofrecida || ""}`;
           return {
             id: propuesta.id_propuesta,
             idPublicacion: propuesta.publicacion_intercambio,
@@ -175,7 +175,7 @@ export default function PublicacionesArmario({
               nombre: propuesta.prenda_ofrecida,
               imagen: propuesta.imagen_ofrecida?.startsWith("http")
                 ? propuesta.imagen_ofrecida
-                : `http://localhost:3000${propuesta.imagen_ofrecida || ""}`,
+                : `${import.meta.env.VITE_API_URL}${propuesta.imagen_ofrecida || ""}`,
               privacidad: propuesta.privacidad_ofrecida,
               categoria: propuesta.categoria_ofrecida,
               talle: propuesta.talle_ofrecido,
@@ -225,16 +225,16 @@ export default function PublicacionesArmario({
     };
 
     Promise.all([
-      axios.get(
-        "http://localhost:3000/api/publicaciones/compra/mis",
+      api.get(
+        "/api/publicaciones/compra/mis",
         config
       ),
-      axios.get(
-        "http://localhost:3000/api/publicaciones/intercambio/mis",
+      api.get(
+        "/api/publicaciones/intercambio/mis",
         config
       ),
-      axios.get(
-        "http://localhost:3000/api/ventas/contadores",
+      api.get(
+        "/api/ventas/contadores",
         config
       ),
     ])
@@ -253,7 +253,7 @@ export default function PublicacionesArmario({
             ...p,
             imagen: p.imagen?.startsWith("http")
               ? p.imagen
-              : `http://localhost:3000${p.imagen}`,
+              : `${import.meta.env.VITE_API_URL}${p.imagen}`,
             solicitudes: [
               ...Array(
                 Number(contador?.solicitudesPendientes || 0)
@@ -275,7 +275,7 @@ export default function PublicacionesArmario({
           idPrenda: p.id_prenda,
           imagen: p.imagen?.startsWith("http")
             ? p.imagen
-            : `http://localhost:3000${p.imagen}`,
+            : `${import.meta.env.VITE_API_URL}${p.imagen}`,
           propuestas: [],
           tiposAceptados: Array.isArray(p.tiposAceptados)
             ? p.tiposAceptados
@@ -351,9 +351,9 @@ export default function PublicacionesArmario({
 
   // OBTENER FILTROS
   useEffect(() => {
-    axios
+    api
       .get(
-        "http://localhost:3000/api/filtros",
+        "/api/filtros",
         {
           headers: {
             Authorization: `Bearer ${token}`,
@@ -565,15 +565,15 @@ export default function PublicacionesArmario({
       datosPrenda.append("imagen", imagen);
     }
 
-    axios.put(
-        `http://localhost:3000/api/prendas/${original.idPrenda}`,
+    api.put(
+        `/api/prendas/${original.idPrenda}`,
         datosPrenda,
         config
       )
       .then(() => {
         if (tipo === "venta") {
-          return axios.put(
-            `http://localhost:3000/api/publicaciones/compra/${original.id}`,
+          return api.put(
+            `/api/publicaciones/compra/${original.id}`,
             {
               precio_unitario: Number(
                 valorGuardado("precio")
@@ -585,8 +585,8 @@ export default function PublicacionesArmario({
         }
 
         if (tipo === "intercambio") {
-          return axios.put(
-            `http://localhost:3000/api/publicaciones/intercambio/${original.id}`,
+          return api.put(
+            `/api/publicaciones/intercambio/${original.id}`,
             datosIntercambio,
             config
           );
@@ -718,10 +718,10 @@ export default function PublicacionesArmario({
 
     const ruta =
       tipo === "venta"
-        ? `http://localhost:3000/api/publicaciones/compra/${id}`
-        : `http://localhost:3000/api/publicaciones/intercambio/${id}`;
+        ? `/api/publicaciones/compra/${id}`
+        : `/api/publicaciones/intercambio/${id}`;
 
-    axios
+    api
       .delete(ruta, {
         headers: {
           Authorization: `Bearer ${token}`,
