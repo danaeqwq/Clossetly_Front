@@ -1,5 +1,6 @@
 
 import "./tarjetaVenta.css";
+import obtenerUrlImagen from "../../utils/obtenerUrlImagen";
 
 export default function TarjetaVenta({
   producto,
@@ -20,7 +21,7 @@ export default function TarjetaVenta({
     >
      <img
   className="TarjetaVenta__imagen"
-  src={`${import.meta.env.VITE_API_URL}${producto.imagen}`}
+  src={obtenerUrlImagen(producto.imagen)}
   alt={producto.nombre}
 />
 

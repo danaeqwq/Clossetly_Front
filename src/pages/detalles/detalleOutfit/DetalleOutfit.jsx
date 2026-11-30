@@ -7,6 +7,7 @@ import "../../../styles/global.css";
 import Boton from "../../../componentes/Boton/Boton";
 import LineaM from "../../../componentes/LineaM/LineaM";
 import Outfit from "../../../assets/Ropa__ejemplo.jpg";
+import obtenerUrlImagen from "../../../utils/obtenerUrlImagen";
 
 export default function DetalleOutfit() {
     const { id } = useParams();
@@ -34,14 +35,7 @@ export default function DetalleOutfit() {
 
     const obtenerImagen = (imagen) => {
         if (!imagen) return Outfit;
-        if (
-            imagen.startsWith("http") ||
-            imagen.startsWith("data:") ||
-            imagen.startsWith("blob:")
-        ) {
-            return imagen;
-        }
-        return `${import.meta.env.VITE_API_URL}${imagen}`;
+        return obtenerUrlImagen(imagen);
     };
 
     if (cargando) {

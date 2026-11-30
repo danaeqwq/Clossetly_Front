@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import api from "../../../../../config/axios";
 import Modal from "../../../../../componentes/modal/Modal";
+import obtenerUrlImagen from "../../../../../utils/obtenerUrlImagen";
 import "./crearOutfit.css";
 
 const clavePrenda = (prenda) => prenda.claveArmario || prenda.id;
@@ -11,8 +12,7 @@ const prendasSinDuplicados = (lista = []) => (
 
 const obtenerImagen = (imagen) => {
   if (!imagen) return "";
-  if (imagen.startsWith("http")) return imagen;
-  return `${import.meta.env.VITE_API_URL}${imagen}`;
+  return obtenerUrlImagen(imagen);
 };
 
 export default function CrearOutfit({

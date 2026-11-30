@@ -3,26 +3,19 @@ import api from "../../config/axios";
 import PanelDesplegable from "../panelDesplegable/PanelDesplegable";
 import { Link } from "wouter";
 import Alert from "../Alert/Alert";
+import obtenerUrlImagen from "../../utils/obtenerUrlImagen";
 
 import iconoWhatsapp from "../../assets/logo wsp mi armario.svg";
 import ProductoCarrito from "./productoCarrito/ProductoCarrito";
 
 import "./carrito.css";
 
-const URL_BASE = import.meta.env.VITE_API_URL;
 const URL_PEDIDOS = "/api/pedidos";
 const URL_PEDIDO_ITEMS = "/api/pedido-items";
 
 const obtenerImagen = (imagen) => {
     if (!imagen) return null;
-    if (
-        imagen.startsWith("http://") ||
-        imagen.startsWith("https://")
-    ) {
-        return imagen;
-    }
-    const rutaLimpia = imagen.replace(/\\/g, "/");
-    return `${URL_BASE}/${rutaLimpia.replace(/^\/+/, "")}`;
+    return obtenerUrlImagen(imagen);
 };
 
 const formatearPrecio = (precio) =>

@@ -5,18 +5,13 @@ import "../../styles/variables.css";
 import "../../styles/global.css";
 import Ropa from "../../assets/Ropa__ejemplo.jpg";
 import Etiqueta from "../../assets/etiqueta.svg";
+import obtenerUrlImagen from "../../utils/obtenerUrlImagen";
 
 export default function DetallePrenda() {
     const [location] = useLocation();
     const prenda = history.state?.prenda;
 
-    const imagen = prenda?.imagen
-        ? prenda.imagen.startsWith("http") ||
-            prenda.imagen.startsWith("data:") ||
-            prenda.imagen.startsWith("blob:")
-            ? prenda.imagen
-            : `${import.meta.env.VITE_API_URL}${prenda.imagen}`
-        : Ropa;
+    const imagen = prenda?.imagen ? obtenerUrlImagen(prenda.imagen) : Ropa;
 
     if (!prenda) {
         return (

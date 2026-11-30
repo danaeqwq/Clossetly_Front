@@ -10,6 +10,7 @@ import Boton from "../../../componentes/Boton/Boton";
 import LineaM from "../../../componentes/LineaM/LineaM";
 import Alert from "../../../componentes/Alert/Alert";
 import Avatar from "../../../assets/userfoto.jpg";
+import obtenerUrlImagen from "../../../utils/obtenerUrlImagen";
 
 export default function EditarPerfil({ setUsuario: actualizarUsuario }) {
     const [, navigate] = useLocation();
@@ -271,7 +272,7 @@ export default function EditarPerfil({ setUsuario: actualizarUsuario }) {
                             src={
                                 fotoPreview ||
                                 (usuario.foto_perfil
-                                    ? `${import.meta.env.VITE_API_URL}${usuario.foto_perfil}`
+                                    ? obtenerUrlImagen(usuario.foto_perfil)
                                     : Avatar)
                             }
                             alt={`Foto de perfil de ${usuario.nombre}`}

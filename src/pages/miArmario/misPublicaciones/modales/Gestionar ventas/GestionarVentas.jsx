@@ -3,6 +3,7 @@ import api from "../../../../../config/axios";
 import Modal from "../../../../../componentes/modal/Modal";
 import "./gestionarVentas.css";
 import iconwsp from "../../../../../assets/logo wsp mi armario.svg";
+import obtenerUrlImagen from "../../../../../utils/obtenerUrlImagen";
 
 export default function GestionarVentas({ idPublicacion, onClose, onSaved,}) {
   const [ventas, setVentas] = useState([]);
@@ -184,9 +185,7 @@ export default function GestionarVentas({ idPublicacion, onClose, onSaved,}) {
                 {venta.avatar ? (
                   <img
                     src={
-                      venta.avatar.startsWith("http")
-                        ? venta.avatar
-                        : `${import.meta.env.VITE_API_URL}${venta.avatar}`
+                      obtenerUrlImagen(venta.avatar)
                     }
                     alt=""
                   />

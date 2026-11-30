@@ -1,5 +1,6 @@
 import "./tarjetaOutfit.css";
 import { useLocation } from "wouter";
+import obtenerUrlImagen from "../../utils/obtenerUrlImagen";
 
 export default function TarjetaOutfit({ outfit = {} }) {
   const [, navigate] = useLocation();
@@ -7,15 +8,7 @@ export default function TarjetaOutfit({ outfit = {} }) {
   const obtenerImagen = (imagen) => {
     if (!imagen) return "";
 
-    if (
-      imagen.startsWith("http") ||
-      imagen.startsWith("data:") ||
-      imagen.startsWith("blob:")
-    ) {
-      return imagen;
-    }
-
-    return `${import.meta.env.VITE_API_URL}${imagen}`;
+    return obtenerUrlImagen(imagen);
   };
 
   const imagenes = (

@@ -4,6 +4,7 @@ import api from "../../config/axios";
 import "../../styles/variables.css";
 import "./propuestaDeIntercambio.css";
 import TarjetaPrenda from "../../componentes/tarjetaPrenda/TarjetaPrenda";
+import obtenerUrlImagen from "../../utils/obtenerUrlImagen";
 
 export default function PropuestaDeIntercambio() {
   const [ navigate] = useLocation();
@@ -109,7 +110,7 @@ export default function PropuestaDeIntercambio() {
             <span className="Propuesta__avatar">
               {producto?.fotoPerfil && (
                 <img
-                  src={`${import.meta.env.VITE_API_URL}${producto.fotoPerfil}`}
+                  src={obtenerUrlImagen(producto.fotoPerfil)}
                   alt=""
                 />
               )}

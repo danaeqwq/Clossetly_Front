@@ -7,6 +7,7 @@ import api from "../../config/axios";
 import LineaM from "../../componentes/LineaM/LineaM";
 import Boton from "../../componentes/Boton/Boton";
 import Avatar from "../../../../Back/uploads/perfiles/fotoUsuario1.png";
+import obtenerUrlImagen from "../../utils/obtenerUrlImagen";
 
 export default function Micuenta() {
     const [, navigate] = useLocation();
@@ -82,7 +83,7 @@ export default function Micuenta() {
 
     // FOTO DE PERFIL
     const fotoPerfil = usuario.foto_perfil
-    ? `${import.meta.env.VITE_API_URL}${usuario.foto_perfil}`
+    ? obtenerUrlImagen(usuario.foto_perfil)
     : Avatar;
 
     return (

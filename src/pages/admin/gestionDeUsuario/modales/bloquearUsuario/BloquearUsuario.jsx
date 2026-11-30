@@ -8,7 +8,7 @@ import "../../../../../styles/variables.css";
 
 import Modal from "../../../../../componentes/modal/Modal";
 import Boton from "../../../../../componentes/Boton/Boton";
-const Avatar = `${import.meta.env.VITE_API_URL}/uploads/perfiles/fotoUsuario1.png`;
+const Avatar = `${import.meta.env.VITE_API_URL}uploads/perfiles/fotoUsuario1.png`;
 
 export default function BloquearUsuario({
     usuarioId,
@@ -54,7 +54,7 @@ export default function BloquearUsuario({
         ? (
             usuario.foto_perfil.startsWith("http")
                 ? usuario.foto_perfil
-                : `${import.meta.env.VITE_API_URL}/${usuario.foto_perfil.replace(/^\/+/, "")}`
+                : `${import.meta.env.VITE_API_URL}${usuario.foto_perfil.replace(/^\/+/, "")}`
         )
         : Avatar;
 

@@ -127,7 +127,7 @@ export default function Notificaciones({ onClose, onCambioNotificaciones }) {
         if (foto.startsWith("http") || foto.startsWith("data:") || foto.startsWith("blob:")) {
             return foto;
         }
-        return `${import.meta.env.VITE_API_URL}/${foto.replace(/^\/+/, "")}`;
+        return `${import.meta.env.VITE_API_URL}${foto.replace(/^\/+/, "")}`;
     };
 
     const obtenerEnlaceWhatsApp = (telefono) => {

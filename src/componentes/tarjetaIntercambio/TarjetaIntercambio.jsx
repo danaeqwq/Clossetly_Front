@@ -1,4 +1,5 @@
 import "./tarjetaIntercambio.css";
+import obtenerUrlImagen from "../../utils/obtenerUrlImagen";
 
 export default function TarjetaIntercambio({
   producto,
@@ -19,7 +20,7 @@ export default function TarjetaIntercambio({
     >
       <img
         className="TarjetaIntercambio__imagen"
-        src={`${import.meta.env.VITE_API_URL}${producto.imagen}`}
+        src={obtenerUrlImagen(producto.imagen)}
         alt={producto.nombre}
       />
 

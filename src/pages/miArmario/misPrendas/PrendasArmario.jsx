@@ -5,6 +5,7 @@ import api from "../../../config/axios";
 import "./PrendasArmario.css";
 import TarjetaPrenda from "../../../componentes/tarjetaPrenda/TarjetaPrenda";
 import CrearOutfit from "./mi modales/crear oufit/CrearOutfit";
+import obtenerUrlImagen from "../../../utils/obtenerUrlImagen";
 import CrearPrenda from "./mi modales/crear prenda/CrearPrenda";
 import CrearPrenda2 from "./mi modales/crear prenda 2/CrearPrenda2";
 import CrearPrenda3Venta from "./mi modales/crear prenda 3 venta/CrearPrenda3Venta";
@@ -346,7 +347,7 @@ export default function PrendasArmario({
           ...borradorPrenda,
           ...datosAdicionales,
           id: idPrenda,
-          imagen: `${import.meta.env.VITE_API_URL}${respuesta.data.imagen}`,
+          imagen: obtenerUrlImagen(respuesta.data.imagen),
         };
 
         if (datosAdicionales.tipoPublicacion === "venta") {

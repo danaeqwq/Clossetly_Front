@@ -4,6 +4,7 @@ import Avatar from "../../assets/userfoto.jpg";
 import ojo from "../../assets/ojo.svg";
 import Bloqueo from "../../assets/Bloqueo.svg";
 import Expulsar from "../../assets/Expulsar.svg";
+import obtenerUrlImagen from "../../utils/obtenerUrlImagen";
 
 export default function Usuario({
     usuario,
@@ -15,9 +16,8 @@ export default function Usuario({
     const fotoPerfil = usuario.foto_perfil
         ? (usuario.foto_perfil.startsWith("http")
             ? usuario.foto_perfil
-            : `${import.meta.env.VITE_API_URL}/${usuario.foto_perfil.replace(/^\/+/, "")}`)
+            : obtenerUrlImagen(usuario.foto_perfil))
         : Avatar;
-
     return (
         <tr className="Usuario__fila">
 

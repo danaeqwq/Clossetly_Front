@@ -6,6 +6,7 @@ import TarjetaVentaArmario from "../../../componentes/tarjetaVentaArmario/Tarjet
 import TarjetaIntercambioArmario from "../../../componentes/tarjetaIntercambioArmario/TarjetaIntercambioArmario";
 import GestionarVentas from "./modales/Gestionar ventas/GestionarVentas";
 import PropuestasDeIntercambio from "./modales/Propuestas de intercambio/PropuestasDeIntercambio";
+import obtenerUrlImagen from "../../../utils/obtenerUrlImagen";
 import EliminarPublicacion from "./modales/eliminarPublicacion/EliminarPublicacion";
 import CrearPrenda from "../misPrendas/mi modales/crear prenda/CrearPrenda";
 import CrearPrenda2 from "../misPrendas/mi modales/crear prenda 2/CrearPrenda2";
@@ -111,9 +112,7 @@ export default function PublicacionesArmario({
 
           return {
             ...p,
-            imagen: p.imagen?.startsWith("http")
-              ? p.imagen
-              : `${import.meta.env.VITE_API_URL}${p.imagen}`,
+            imagen: obtenerUrlImagen(p.imagen),
             solicitudes: [
               ...Array(
                 Number(contador?.solicitudesPendientes || 0)
@@ -159,9 +158,7 @@ export default function PublicacionesArmario({
           ? respuesta.data
           : [];
         const propuestas = datos.map((propuesta) => {
-          const imagen = propuesta.imagen_ofrecida?.startsWith("http")
-            ? propuesta.imagen_ofrecida
-            : `${import.meta.env.VITE_API_URL}${propuesta.imagen_ofrecida || ""}`;
+          const imagen = obtenerUrlImagen(propuesta.imagen_ofrecida);
           return {
             id: propuesta.id_propuesta,
             idPublicacion: propuesta.publicacion_intercambio,
@@ -173,9 +170,7 @@ export default function PublicacionesArmario({
             producto: {
               id: propuesta.id_prenda_ofrecida,
               nombre: propuesta.prenda_ofrecida,
-              imagen: propuesta.imagen_ofrecida?.startsWith("http")
-                ? propuesta.imagen_ofrecida
-                : `${import.meta.env.VITE_API_URL}${propuesta.imagen_ofrecida || ""}`,
+              imagen: obtenerUrlImagen(propuesta.imagen_ofrecida),
               privacidad: propuesta.privacidad_ofrecida,
               categoria: propuesta.categoria_ofrecida,
               talle: propuesta.talle_ofrecido,
@@ -251,9 +246,7 @@ export default function PublicacionesArmario({
 
           return {
             ...p,
-            imagen: p.imagen?.startsWith("http")
-              ? p.imagen
-              : `${import.meta.env.VITE_API_URL}${p.imagen}`,
+            imagen: obtenerUrlImagen(p.imagen),
             solicitudes: [
               ...Array(
                 Number(contador?.solicitudesPendientes || 0)
@@ -273,9 +266,7 @@ export default function PublicacionesArmario({
           ...p,
           id: p.Id_publicacion_intercambio,
           idPrenda: p.id_prenda,
-          imagen: p.imagen?.startsWith("http")
-            ? p.imagen
-            : `${import.meta.env.VITE_API_URL}${p.imagen}`,
+          imagen: obtenerUrlImagen(p.imagen),
           propuestas: [],
           tiposAceptados: Array.isArray(p.tiposAceptados)
             ? p.tiposAceptados

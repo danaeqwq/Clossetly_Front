@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { useParams, useLocation } from "wouter";
 import api from "../../../config/axios";
+import obtenerUrlImagen from "../../../utils/obtenerUrlImagen";
 import "./DetalleInter.css";
 import "../../../styles/variables.css";
 import "../../../styles/global.css";
@@ -72,7 +73,7 @@ export default function DetalleInter() {
                 <article className="DetalleInter__ficha">
                     <div className="DetalleInter__imagenMarco">
                         <img
-                            src={`${import.meta.env.VITE_API_URL}${producto.imagen}`}
+                            src={obtenerUrlImagen(producto.imagen)}
                             alt={producto.alt || producto.nombre}
                         />
                     </div>
@@ -87,7 +88,7 @@ export default function DetalleInter() {
                             <img
                                 src={
                                     producto.fotoPerfil
-                                        ? `${import.meta.env.VITE_API_URL}${producto.fotoPerfil}`
+                                        ? obtenerUrlImagen(producto.fotoPerfil)
                                         : iconoCuenta
                                 }
                                 alt=""
