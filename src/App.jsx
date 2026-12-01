@@ -84,9 +84,9 @@ export default function App() {
                     </Route>
 
                     <Route path="/test-preferencias">
-                        {!usuario
-                            ? <Redirect to="/" />
-                            : <TestInicial />}
+                        {localStorage.getItem("idUsuario")
+                            ? <TestInicial />
+                            : <Redirect to="/boutique" />}
                     </Route>
 
                     {usuario ? (
