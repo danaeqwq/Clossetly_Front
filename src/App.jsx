@@ -33,19 +33,14 @@ import EditarEstilos from "./pages/miCuenta/editarEstilos/EditarEstilos";
 
 export default function App() {
     const [panelActivo, setPanelActivo] = useState(null);
-
-    // Estado compartido para la búsqueda de Header y Boutique
     const [busqueda, setBusqueda] = useState("");
-
     const [usuario, setUsuario] = useState(() => {
         const usuarioGuardado = localStorage.getItem("usuario");
         const token = localStorage.getItem("token");
-
         return usuarioGuardado && token
             ? JSON.parse(usuarioGuardado)
             : null;
     });
-
     return (
         <>
             {usuario && (
@@ -67,7 +62,6 @@ export default function App() {
                     <NavBar />
                 </>
             )}
-
             <main>
                 <Switch>
                     <Route path="/">

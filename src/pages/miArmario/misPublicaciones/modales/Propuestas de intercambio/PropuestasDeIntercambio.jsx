@@ -14,7 +14,7 @@ export default function PropuestasDeIntercambio({
   const [cargando, setCargando] = useState(null);
   const [error, setError] = useState("");
 
-  const resolverPropuesta = async (id, decision) => {
+  const resolverPropuesta = (id, decision) => {
     const token = localStorage.getItem("token");
 
     if (!token) {
@@ -25,40 +25,41 @@ export default function PropuestasDeIntercambio({
     setCargando(id);
     setError("");
 
-    try {
-      await api.patch(
-        `/api/propuestas/${id}/estado`,
-        { decision },
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
-      );
+    api.patch(
+      `/api/propuestas/${id}/estado`,
+      { decision },
+      {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      }
+    )
+      .then(() => {
+        const estado = decision === "aceptar" ? "Confirmado" : "Rechazado";
 
-      const estado = decision === "aceptar" ? "Confirmado" : "Rechazado";
+        const actualizadas = propuestasActuales.map((propuesta) =>
+          Number(propuesta.id) === Number(id)
+            ? { ...propuesta, estado }
+            : propuesta
+        );
 
-      const actualizadas = propuestasActuales.map((propuesta) =>
-        Number(propuesta.id) === Number(id)
-          ? { ...propuesta, estado }
-          : propuesta
-      );
+        setPropuestasActuales(actualizadas);
+        onGuardar?.(actualizadas);
+      })
+      .catch((error) => {
+        console.error(
+          "Error al resolver la propuesta:",
+          error.response?.data || error.message
+        );
 
-      setPropuestasActuales(actualizadas);
-      onGuardar?.(actualizadas);
-    } catch (error) {
-      console.error(
-        "Error al resolver la propuesta:",
-        error.response?.data || error.message
-      );
-
-      setError(
-        error.response?.data?.mensaje ||
-        "No se pudo actualizar la propuesta. Intentá nuevamente."
-      );
-    } finally {
-      setCargando(null);
-    }
+        setError(
+          error.response?.data?.mensaje ||
+          "No se pudo actualizar la propuesta. Intentá nuevamente."
+        );
+      })
+      .finally(() => {
+        setCargando(null);
+      });
   };
 
   const propuestasPendientes = propuestasActuales.filter(

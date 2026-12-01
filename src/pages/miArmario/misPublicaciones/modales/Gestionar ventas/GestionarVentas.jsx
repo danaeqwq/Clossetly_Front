@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import api from "../../../../../config/axios";
 import Modal from "../../../../../componentes/modal/Modal";
@@ -5,32 +6,27 @@ import "./gestionarVentas.css";
 import iconwsp from "../../../../../assets/logo wsp mi armario.svg";
 import obtenerUrlImagen from "../../../../../utils/obtenerUrlImagen";
 
-export default function GestionarVentas({ idPublicacion, onClose, onSaved,}) {
+export default function GestionarVentas({ idPublicacion, onClose, onSaved }) {
   const [ventas, setVentas] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [guardando, setGuardando] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const cargarVentas = async () => {
-      const token = localStorage.getItem("token");
+    const token = localStorage.getItem("token");
 
-      if (!token) {
-        setError("Tu sesión venció. Iniciá sesión nuevamente.");
-        setCargando(false);
-        return;
-      }
+    if (!token) {
+      setError("Tu sesión venció. Iniciá sesión nuevamente.");
+      setCargando(false);
+      return;
+    }
 
-      try {
-        const respuesta = await api.get(
-          "/api/ventas",
-          {
-            headers: {
-              Authorization: `Bearer ${token}`,
-            },
-          }
-        );
-
+    api.get("/api/ventas", {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    })
+      .then((respuesta) => {
         const ventasRecibidas = respuesta.data.ventas || [];
 
         const ventasFiltradas = ventasRecibidas.filter((venta) =>
@@ -56,7 +52,8 @@ export default function GestionarVentas({ idPublicacion, onClose, onSaved,}) {
         });
 
         setVentas(ventasPreparadas);
-      } catch (error) {
+      })
+      .catch((error) => {
         console.error(
           "Error al cargar las ventas:",
           error.response?.data || error.message
@@ -66,12 +63,10 @@ export default function GestionarVentas({ idPublicacion, onClose, onSaved,}) {
           error.response?.data?.mensaje ||
           "No se pudieron cargar las ventas."
         );
-      } finally {
+      })
+      .finally(() => {
         setCargando(false);
-      }
-    };
-
-    cargarVentas();
+      });
   }, [idPublicacion]);
 
   const contactarWhatsapp = (telefono) => {
@@ -90,7 +85,7 @@ export default function GestionarVentas({ idPublicacion, onClose, onSaved,}) {
     );
   };
 
-  const guardar = async () => {
+  const guardar = () => {
     const token = localStorage.getItem("token");
 
     if (!token) {
@@ -110,38 +105,41 @@ export default function GestionarVentas({ idPublicacion, onClose, onSaved,}) {
     setGuardando(true);
     setError("");
 
-    try {
-      await Promise.all(
-        ventasModificadas.map((venta) =>
-          api.patch(
-            `/api/ventas/${venta.id}/estado`,
-            {
-              estado: venta.estado,
+    Promise.all(
+      ventasModificadas.map((venta) =>
+        api.patch(
+          `/api/ventas/${venta.id}/estado`,
+          {
+            estado: venta.estado,
+          },
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
             },
-            {
-              headers: {
-                Authorization: `Bearer ${token}`,
-              },
-            }
-          )
+          }
         )
-      );
+      )
+    )
+      .then(() => {
+        return onSaved?.();
+      })
+      .then(() => {
+        onClose?.();
+      })
+      .catch((error) => {
+        console.error(
+          "Error al guardar los estados:",
+          error.response?.data || error.message
+        );
 
-      await onSaved?.()
-      onClose?.();
-    } catch (error) {
-      console.error(
-        "Error al guardar los estados:",
-        error.response?.data || error.message
-      );
-
-      setError(
-        error.response?.data?.mensaje ||
-        "No se pudieron guardar los cambios."
-      );
-    } finally {
-      setGuardando(false);
-    }
+        setError(
+          error.response?.data?.mensaje ||
+          "No se pudieron guardar los cambios."
+        );
+      })
+      .finally(() => {
+        setGuardando(false);
+      });
   };
 
   return (
@@ -184,9 +182,7 @@ export default function GestionarVentas({ idPublicacion, onClose, onSaved,}) {
               >
                 {venta.avatar ? (
                   <img
-                    src={
-                      obtenerUrlImagen(venta.avatar)
-                    }
+                    src={obtenerUrlImagen(venta.avatar)}
                     alt=""
                   />
                 ) : (
@@ -221,9 +217,7 @@ export default function GestionarVentas({ idPublicacion, onClose, onSaved,}) {
                 className="GestionarVentas__contacto"
                 type="button"
                 aria-label={`Contactar a ${venta.usuario}`}
-                onClick={() =>
-                  contactarWhatsapp(venta.telefono)
-                }
+                onClick={() => contactarWhatsapp(venta.telefono)}
                 disabled={!venta.telefono}
               >
                 <img src={iconwsp} alt="" aria-hidden="true" />
