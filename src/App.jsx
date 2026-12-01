@@ -65,8 +65,7 @@ export default function App() {
             <main>
                 <Switch>
                     <Route path="/">
-                        {usuario
-                            ? <Redirect to="/boutique" />
+                        {usuario ? <Redirect to="/boutique" />
                             : <Login setUsuario={setUsuario} />}
                     </Route>
 
@@ -85,7 +84,9 @@ export default function App() {
                     </Route>
 
                     <Route path="/test-preferencias">
-                        <TestInicial />
+                        {!usuario
+                            ? <Redirect to="/" />
+                            : <TestInicial />}
                     </Route>
 
                     {usuario ? (
@@ -191,7 +192,6 @@ export default function App() {
             {usuario && panelActivo === "carrito" && (
                 <Carrito onCerrar={() => setPanelActivo(null)} />
             )}
-
             {usuario && <Footer />}
         </>
     );

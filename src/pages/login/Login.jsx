@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useLocation } from "wouter";
+import { Link} from "wouter";
 import api from "../../config/axios";
 
 import "./Login.css";
@@ -16,8 +16,8 @@ import Icono__ojo_abierto from "../../assets/Icono__ojo-abierto.svg";
 export default function Login({ setUsuario }) {
     const [correo, setCorreo] = useState("");
     const [contraseña, setContraseña] = useState("");
+
     const [alerta, setAlerta] = useState(null);
-    const [, navigate] = useLocation();
 
     const iniciarSesion = (e) => {
         e.preventDefault();
@@ -44,7 +44,6 @@ export default function Login({ setUsuario }) {
             localStorage.setItem("token", token);
             localStorage.setItem("usuario", JSON.stringify(usuario));
             setUsuario(usuario);
-            navigate("/boutique");
         })
         .catch((error) => {
             if (error.response?.status === 401) {
