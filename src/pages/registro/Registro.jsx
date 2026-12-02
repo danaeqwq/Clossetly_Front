@@ -1,3 +1,4 @@
+
 import "./Registro.css";
 import "../../styles/variables.css";
 
@@ -14,6 +15,7 @@ import { useLocation } from "wouter";
 
 export default function Registro() {
     const [, navigate] = useLocation();
+
     const [nombre, setNombre] = useState("");
     const [correo, setCorreo] = useState("");
     const [pass, setPass] = useState("");
@@ -21,15 +23,10 @@ export default function Registro() {
     const [telefono, setTelefono] = useState("");
 
     const [alerta, setAlerta] = useState(null);
-    function mostrarAlerta(titulo, mensaje, registroExitoso = false) {
-        setAlerta({
-            titulo,
-            mensaje,
-            registroExitoso
-        });
-    }
+
     function handleRegistro(e) {
         e.preventDefault();
+
         if (
             !nombre.trim() ||
             !correo.trim() ||
@@ -37,51 +34,54 @@ export default function Registro() {
             !repetirPass ||
             !telefono.trim()
         ) {
-            mostrarAlerta(
-                "Campos incompletos",
-                "Completá todos los campos para registrarte."
-            );
+            setAlerta({
+                titulo: "Campos incompletos",
+                mensaje: "Completá todos los campos para registrarte."
+            });
             return;
         }
 
         if (nombre.trim().length < 3) {
-            mostrarAlerta(
-                "Nombre inválido",
-                "El nombre de usuario debe tener al menos 3 caracteres."
-            );
+            setAlerta({
+                titulo: "Nombre inválido",
+                mensaje: "El nombre de usuario debe tener al menos 3 caracteres."
+            });
             return;
         }
 
         const formatoEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
         if (!formatoEmail.test(correo.trim())) {
-            mostrarAlerta(
-                "Correo inválido",
-                "Ingresá una dirección de correo electrónico válida."
-            );
+            setAlerta({
+                titulo: "Correo inválido",
+                mensaje: "Ingresá una dirección de correo electrónico válida."
+            });
             return;
         }
 
         if (pass.length < 6) {
-            mostrarAlerta(
-                "Contraseña inválida",
-                "La contraseña debe tener al menos 6 caracteres."
-            );
+            setAlerta({
+                titulo: "Contraseña inválida",
+                mensaje: "La contraseña debe tener al menos 6 caracteres."
+            });
             return;
         }
+
         if (pass !== repetirPass) {
-            mostrarAlerta(
-                "Las contraseñas no coinciden",
-                "Verificá que ambas contraseñas sean iguales."
-            );
+            setAlerta({
+                titulo: "Las contraseñas no coinciden",
+                mensaje: "Verificá que ambas contraseñas sean iguales."
+            });
             return;
         }
 
         const cantidadDigitos = telefono.replace(/\D/g, "").length;
+
         if (cantidadDigitos < 8 || cantidadDigitos > 15) {
-            mostrarAlerta(
-                "Número inválido",
-                "El número de WhatsApp debe tener entre 8 y 15 dígitos."
-            );
+            setAlerta({
+                titulo: "Número inválido",
+                mensaje: "El número de WhatsApp debe tener entre 8 y 15 dígitos."
+            });
             return;
         }
 
@@ -93,25 +93,27 @@ export default function Registro() {
         })
         .then((respuesta) => {
             localStorage.setItem("idUsuario", respuesta.data.id);
+
             setNombre("");
             setCorreo("");
             setPass("");
             setRepetirPass("");
             setTelefono("");
 
-            mostrarAlerta(
-                "¡Registro exitoso!",
-                "Tu cuenta fue creada correctamente. Ahora podés iniciar sesión.",
-                true
-            );
+            setAlerta({
+                titulo: "¡Registro exitoso!",
+                mensaje: "Tu cuenta fue creada correctamente. Ahora podés iniciar sesión.",
+                registroExitoso: true
+            });
         })
         .catch((error) => {
             console.error("Error al registrar usuario:", error);
-            mostrarAlerta(
-                "No se pudo crear la cuenta",
-                error.response?.data?.mensaje ||
-                "Ocurrió un error al registrar tu cuenta."
-            );
+
+            setAlerta({
+                titulo: "No se pudo crear la cuenta",
+                mensaje: error.response?.data?.mensaje ||
+                    "Ocurrió un error al registrar tu cuenta."
+            });
         });
     }
 
@@ -216,19 +218,17 @@ export default function Registro() {
                 </div>
 
             </section>
+
             {alerta && (
                 <Alert
                     titulo={alerta.titulo}
                     mensaje={alerta.mensaje}
                     textoBoton="Aceptar"
                     onClick={() => {
-                        const registroExitoso = alerta.registroExitoso;
-
-                        setAlerta(null);
-
-                        if (registroExitoso) {
+                        if (alerta.registroExitoso) {
                             navigate("/test-preferencias");
                         }
+                        setAlerta(null);
                     }}
                 />
             )}

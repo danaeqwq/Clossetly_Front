@@ -70,6 +70,7 @@ export default function TestInicial() {
             console.log("Resultado del test:", respuesta.data)
             alert("¡Test completado correctamente!")
             navigate("/mi-cuenta")
+            localStorage.removeItem("idUsuario");
         })
         .catch((error) => {
             console.error("Error al guardar el test:", error)

@@ -214,7 +214,6 @@ export default function Header({
                         </span>
                     </button>
                 )}
-
                 {esBoutique && (
                     <button
                         className="Header__icono"
