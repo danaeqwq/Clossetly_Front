@@ -88,17 +88,15 @@ export default function Notificaciones({ onClose, onCambioNotificaciones }) {
     const abrirNotificacion = (notificacion) => {
         marcarComoLeida(notificacion.id);
         onClose?.();
+
         const mensaje = (notificacion.detalle || "").toLowerCase();
+
         const esPropuestaNueva =
             mensaje.includes("nueva propuesta") ||
             mensaje.includes("te envió una propuesta");
+
         if (esPropuestaNueva) {
-            navigate("/armario", {
-                state: {
-                    abrirPublicaciones: true,
-                    abrirPropuestas: true,
-                },
-            });
+            navigate("/armario?abrirPropuestas=true");
         }
     };
 

@@ -1,5 +1,5 @@
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import api from "../../config/axios";
 import "./miArmario.css";
@@ -8,7 +8,6 @@ import Select from "../../componentes/select/Select";
 import PublicacionesArmario from "./misPublicaciones/PublicacionesArmario";
 import PrendasArmario from "./misPrendas/PrendasArmario";
 import OutfitsArmario from "./misOutfits/OutfitsArmario";
-import CrearOutfit from "./misPrendas/mi modales/crear oufit/CrearOutfit";
 import Alert from "../../componentes/Alert/Alert";
 
 const opcionesArmario = [
@@ -24,66 +23,26 @@ export default function MiArmario() {
     const [seccionActiva, setSeccionActiva] = useState("publicaciones");
     const [abrirPropuestas, setAbrirPropuestas] = useState(false);
 
-    const [publicacionesCreadas, setPublicacionesCreadas] = useState({
-        venta: [],
-        intercambio: [],
-    });
-
     const [accionesPrendas, setAccionesPrendas] = useState(null);
-    const [outfits, setOutfits] = useState([]);
-    const [outfitEnEdicion, setOutfitEnEdicion] = useState(null);
     const [outfitCreado, setOutfitCreado] = useState(false);
 
     useEffect(() => {
-        if (history.state?.abrirPropuestas) {
+        const parametros = new URLSearchParams(location);
+        const abrir = parametros.get("abrirPropuestas");
+
+        if (abrir === "true") {
             setSeccionActiva("publicaciones");
             setAbrirPropuestas(true);
         }
     }, [location]);
 
-    useEffect(() => {
-        api.get("/api/outfits", {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        })
-        .then(({ data }) => {
-            setOutfits(data.outfits || []);
-        })
-        .catch(error => {
-            console.error("Error al obtener los outfits:", error);
-        });
-    }, []);
-
-    const registrarPublicacion = prenda => {
-        const tipo = prenda.tipoPublicacion;
-        const nuevaPublicacion = {
-            ...prenda,
-            ...(tipo === "venta"
-                ? {
-                    stock: Number(prenda.stock),
-                    precio: Number(prenda.precio),
-                    solicitudes: [],
-                }
-                : {
-                    tipo: "intercambio",
-                    prenda: prenda.categoria,
-                    estadoMinimoAceptado: prenda.estadoMinimo,
-                    propuestas: [],
-                }),
-        };
-
-        setPublicacionesCreadas(actuales => ({
-            ...actuales,
-            [tipo]: [...actuales[tipo], nuevaPublicacion],
-        }));
-
+    const registrarPublicacion = () => {
         setSeccionActiva("publicaciones");
     };
 
     const registrarAccionesPrendas = acciones => {
-    setAccionesPrendas(acciones);
-};
+        setAccionesPrendas(acciones);
+    };
 
     const obtenerDatosOutfit = datos => ({
         nombre: datos.nombre,
@@ -95,7 +54,6 @@ export default function MiArmario() {
         prendas: datos.prendas.map(prenda => Number(prenda.id)),
     });
 
-    // CREAR OUTFIT
     const crearOutfit = datos => {
         const datosBackend = obtenerDatosOutfit(datos);
 
@@ -108,81 +66,13 @@ export default function MiArmario() {
                 },
             }
         )
-        .then(({ data }) => {
-            setOutfits(actuales => [
-                ...actuales,
-                {
-                    ...datos,
-                    id: data.id_outfit,
-                },
-            ]);
-            accionesPrendas?.onCancelar?.();
-            setOutfitCreado(true);
-        })
-        .catch(error => {
-            console.error("Error al crear el outfit:", error);
-        });
-    };
-
-    const editarOutfit = datos => {
-        const datosBackend = obtenerDatosOutfit(datos);
-        const id = outfitEnEdicion.id;
-        api.put(
-            `/api/outfits/${id}`,
-            datosBackend,
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                },
-            }
-        )
-        .then(() => {
-            setOutfits(actuales =>
-                actuales.map(outfit =>
-                    outfit.id === id
-                        ? {
-                            ...outfit,
-                            ...datos,
-                            id,
-                        }
-                        : outfit
-                )
-            );
-            setOutfitEnEdicion(null);
-        })
-        .catch(error => {
-            console.error("Error al modificar el outfit:", error);
-        });
-    };
-
-    // ELIMINAR OUTFIT
-    const eliminarOutfit = id => {
-        api.delete(
-            `/api/outfits/${id}`,
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                },
-            }
-        )
-        .then(() => {
-            setOutfits(actuales =>
-                actuales.filter(outfit => outfit.id !== id)
-            );
-        })
-        .catch(error => {
-            console.error("Error al eliminar el outfit:", error);
-        });
-    };
-    const actualizarPublicacion = (publicacion, tipo) => {
-        setPublicacionesCreadas(actuales => ({
-            ...actuales,
-            [tipo]: actuales[tipo].map(actual =>
-                actual.id === publicacion.id
-                    ? { ...actual, ...publicacion }
-                    : actual
-            ),
-        }));
+            .then(() => {
+                accionesPrendas?.onCancelar?.();
+                setOutfitCreado(true);
+            })
+            .catch(error => {
+                console.error("Error al crear el outfit:", error);
+            });
     };
 
     return (
@@ -193,7 +83,6 @@ export default function MiArmario() {
                     opciones={opcionesArmario}
                     seleccionada={seccionActiva}
                     onChange={setSeccionActiva}
-                    ariaLabel="Secciones de Mi armario"
                 />
 
                 <div
@@ -240,50 +129,29 @@ export default function MiArmario() {
                         </button>
                     )}
                 </div>
-
             </div>
 
-            {/* MIS PUBLICACIONES */}
-            <div hidden={seccionActiva !== "publicaciones"}>
+            {/* PUBLICACIONES */}
+            {seccionActiva === "publicaciones" && (
                 <PublicacionesArmario
-                    publicacionesCreadas={publicacionesCreadas}
-                    onPublicacionActualizada={actualizarPublicacion}
                     abrirPropuestas={abrirPropuestas}
                     onPropuestasAbiertas={() => setAbrirPropuestas(false)}
                 />
-            </div>
+            )}
 
-            {/* MIS PRENDAS */}
-            <div hidden={seccionActiva !== "prendas"}>
+            {/* PRENDAS */}
+            {seccionActiva === "prendas" && (
                 <PrendasArmario
                     onPublicacionCreada={registrarPublicacion}
                     onAccionesChange={registrarAccionesPrendas}
                     onOutfitCreado={crearOutfit}
                 />
-            </div>
+            )}
 
-            {/* MIS OUTFITS */}
+            {/* OUTFITS */}
             {seccionActiva === "outfits" && (
-                <OutfitsArmario
-                    outfits={outfits}
-                    onModificar={setOutfitEnEdicion}
-                    onEliminar={eliminarOutfit}
-                />
+                <OutfitsArmario />
             )}
-
-            {/* MODIFICAR OUTFIT */}
-            {outfitEnEdicion && (
-                <CrearOutfit
-                    key={outfitEnEdicion.id}
-                    prendas={outfitEnEdicion.prendas}
-                    prendasDisponibles={accionesPrendas?.prendasDisponibles || []}
-                    outfit={outfitEnEdicion}
-                    onGuardar={editarOutfit}
-                    onClose={() => setOutfitEnEdicion(null)}
-                />
-            )}
-
-            {/* ALERTA DE OUTFIT CREADO */}
             {outfitCreado && (
                 <Alert
                     titulo="¡Outfit creado!"
@@ -292,7 +160,6 @@ export default function MiArmario() {
                     onClick={() => setOutfitCreado(false)}
                 />
             )}
-
         </main>
     );
 }

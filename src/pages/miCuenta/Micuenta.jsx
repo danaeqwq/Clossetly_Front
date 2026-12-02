@@ -43,7 +43,6 @@ export default function Micuenta() {
         })
 
         .then((respuesta) => {
-            console.log("Datos recibidos:", respuesta.data);
             setUsuario(respuesta.data.usuario);
             setEstadisticas(respuesta.data.estadisticas);
             setPreferencias(respuesta.data.preferencias);
@@ -332,10 +331,7 @@ export default function Micuenta() {
                         <section className="Micuenta__grupo">
 
                             <h2>
-                                <span
-                                    className="material-symbols-outlined"
-                                    aria-hidden="true"
-                                >
+                                <span className="material-symbols-outlined" aria-hidden="true">
                                     styler
                                 </span>
                                 Mis estilos:
@@ -343,20 +339,28 @@ export default function Micuenta() {
 
                             <div className="Micuenta__etiquetas">
 
-                                {preferencias.estilos.length > 0 ? (
-                                    preferencias.estilos.map((estilo, indice) => (
-                                        <span key={indice}>
-                                            {estilo.toUpperCase()}
-                                        </span>
-                                    ))
-                                ) : (
-                                    <p>Todavía no seleccionaste estilos.</p>
+                                {/* ESTILOS ELEGIDOS POR EL USUARIO */}
+                                {preferencias.estilos.map((estilo, indice) => (
+                                    <span key={`seleccionado-${indice}`}>
+                                        {estilo.toUpperCase()}
+                                    </span>
+                                ))}
+
+                                {/* PRIMEROS 3 RESULTADOS DEL TEST */}
+                                {resultados.slice(0, 5).map((estilo) => (
+                                    <span key={`resultado-${estilo.id_estilo}`}>
+                                        {estilo.estilo.toUpperCase()} · {estilo.porcentaje}%
+                                    </span>
+                                ))}
+
+                                {preferencias.estilos.length === 0 && resultados.length === 0 && (
+                                    <p>Todavía no tenés estilos registrados.</p>
                                 )}
 
                             </div>
 
                         </section>
-
+                        
                     </div>
 
                 </div>
