@@ -46,8 +46,8 @@ export default function TestInicial() {
     }
 
     const confirmarTest = () => {
-        const todasRespondidas = preguntas.every(
-            (pregunta) => (respuestas[pregunta.Id_pregunta] || []).length > 0
+        const todasRespondidas = preguntas.every( (pregunta) => 
+            (respuestas[pregunta.Id_pregunta] || []).length > 0
         )
 
         if (!todasRespondidas) {
@@ -66,8 +66,7 @@ export default function TestInicial() {
             idUsuario: Number(idUsuario),
             respuestas: respuestasSeleccionadas
         })
-        .then((respuesta) => {
-            console.log("Resultado del test:", respuesta.data)
+        .then(() => {
             alert("¡Test completado correctamente!")
             navigate("/mi-cuenta")
             localStorage.removeItem("idUsuario");

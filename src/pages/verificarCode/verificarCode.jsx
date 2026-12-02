@@ -1,6 +1,6 @@
 
 import { useState, useEffect } from "react";
-import { useLocation} from "wouter";
+import { useLocation } from "wouter";
 import api from "../../config/axios";
 
 import "./verificarCode.css";
@@ -19,39 +19,43 @@ export default function VerificarCodigo() {
 
     const [, navigate] = useLocation();
 
-    const correo = history.state?.correo || "";
+    const correo = localStorage.getItem("correoRecuperacion") || "";
 
     const [codigo, setCodigo] = useState(["", "", "", "", "", ""]);
-    const [alerta, setAlerta] = useState(false);
-    const [mensaje, setMensaje] = useState("");
+    const [alerta, setAlerta] = useState(null);
     const [segundos, setSegundos] = useState(60);
     const [cargando, setCargando] = useState(false);
     const [modalNuevaPass, setModalNuevaPass] = useState(false);
     const [tokenRecuperacion, setTokenRecuperacion] = useState("");
     const [nuevaPass, setNuevaPass] = useState("");
     const [confirmarPass, setConfirmarPass] = useState("");
-    const [cambioExitoso, setCambioExitoso] = useState(false);
 
     useEffect(() => {
         if (segundos === 0) return;
         const temporizador = setTimeout(() => {
             setSegundos(segundos - 1);
         }, 1000);
+
         return () => clearTimeout(temporizador);
     }, [segundos]);
 
     const cambiarCodigo = (valor, indice) => {
         if (!/^\d?$/.test(valor)) return;
+
         const nuevoCodigo = [...codigo];
         nuevoCodigo[indice] = valor;
+
         setCodigo(nuevoCodigo);
     };
 
     const verificarCodigo = () => {
         const codigoCompleto = codigo.join("");
+
         if (codigoCompleto.length !== 6) {
-            setMensaje("Ingresá los 6 dígitos del código.");
-            setAlerta(true);
+            setAlerta({
+                titulo: "Código incompleto",
+                mensaje: "Ingresá los 6 dígitos del código."
+            });
             return;
         }
 
@@ -66,11 +70,11 @@ export default function VerificarCodigo() {
                 setModalNuevaPass(true);
             })
             .catch((error) => {
-                setMensaje(
-                    error.response?.data?.mensaje ||
-                    "No se pudo verificar el código. Intentá nuevamente."
-                );
-                setAlerta(true);
+                setAlerta({
+                    titulo: "No se pudo verificar el código",
+                    mensaje: error.response?.data?.mensaje ||
+                        "No se pudo verificar el código. Intentá nuevamente."
+                });
             })
             .finally(() => {
                 setCargando(false);
@@ -78,21 +82,25 @@ export default function VerificarCodigo() {
     };
 
     const cambiarContrasena = () => {
+
         if (!nuevaPass.trim() || !confirmarPass.trim()) {
-            setMensaje("Completá ambos campos para continuar.");
-            setCambioExitoso(false);
-            setAlerta(true);
+            setAlerta({
+                titulo: "Campos incompletos",
+                mensaje: "Completá ambos campos para continuar."
+            });
             return;
         }
 
         if (nuevaPass !== confirmarPass) {
-            setMensaje("Las contraseñas no coinciden.");
-            setCambioExitoso(false);
-            setAlerta(true);
+            setAlerta({
+                titulo: "Las contraseñas no coinciden",
+                mensaje: "Verificá que ambas contraseñas sean iguales."
+            });
             return;
         }
 
         setCargando(true);
+
         api.post("/api/recuperar-pass/cambiar", {
             nuevaPass,
             confirmarPass
@@ -102,17 +110,19 @@ export default function VerificarCodigo() {
             }
         })
             .then((respuesta) => {
-                setMensaje(respuesta.data?.mensaje || "La contraseña se cambió correctamente.");
-                setCambioExitoso(true);
-                setAlerta(true);
+                setAlerta({
+                    titulo: "Contraseña actualizada",
+                    mensaje: respuesta.data?.mensaje ||
+                        "La contraseña se cambió correctamente.",
+                    redirigir: true
+                });
             })
             .catch((error) => {
-                setMensaje(
-                    error.response?.data?.mensaje ||
-                    "No se pudo cambiar la contraseña. Intentá nuevamente."
-                );
-                setCambioExitoso(false);
-                setAlerta(true);
+                setAlerta({
+                    titulo: "No se pudo cambiar la contraseña",
+                    mensaje: error.response?.data?.mensaje ||
+                        "No se pudo cambiar la contraseña. Intentá nuevamente."
+                });
             })
             .finally(() => {
                 setCargando(false);
@@ -121,21 +131,25 @@ export default function VerificarCodigo() {
 
     const reenviarCodigo = () => {
         if (segundos > 0 || cargando) return;
+
         api.post("/api/recuperar-pass", {
             correo: correo
         })
             .then(() => {
                 setCodigo(["", "", "", "", "", ""]);
                 setSegundos(60);
-                setMensaje("Te enviamos un nuevo código a tu correo.");
-                setAlerta(true);
+
+                setAlerta({
+                    titulo: "Código reenviado",
+                    mensaje: "Te enviamos un nuevo código a tu correo."
+                });
             })
             .catch((error) => {
-                setMensaje(
-                    error.response?.data?.mensaje ||
-                    "No se pudo reenviar el código."
-                );
-                setAlerta(true);
+                setAlerta({
+                    titulo: "No se pudo reenviar el código",
+                    mensaje: error.response?.data?.mensaje ||
+                        "No se pudo reenviar el código."
+                });
             });
     };
 
@@ -237,12 +251,18 @@ export default function VerificarCodigo() {
 
             {alerta && (
                 <Alert
-                    titulo={cambioExitoso ? "Contraseña actualizada" : "Verificación de código"}
-                    mensaje={mensaje}
+                    titulo={alerta.titulo}
+                    mensaje={alerta.mensaje}
                     textoBoton="Entendido"
                     onClick={() => {
-                        setAlerta(false);
-                        if (cambioExitoso) navigate("/login");
+                        const redirigir = alerta.redirigir;
+
+                        setAlerta(null);
+
+                        if (redirigir) {
+                            localStorage.removeItem("correoRecuperacion");
+                            navigate("/login");
+                        }
                     }}
                 />
             )}
@@ -255,6 +275,7 @@ export default function VerificarCodigo() {
                     onClose={() => setModalNuevaPass(false)}
                 >
                     <div className="VerificarCodigo__formularioPass">
+
                         <CampoFormulario
                             id="nueva-pass"
                             texto="Nueva contraseña"
@@ -266,6 +287,7 @@ export default function VerificarCodigo() {
                             value={nuevaPass}
                             onChange={(e) => setNuevaPass(e.target.value)}
                         />
+
                         <CampoFormulario
                             id="confirmar-pass"
                             texto="Confirmar contraseña"
@@ -277,12 +299,14 @@ export default function VerificarCodigo() {
                             value={confirmarPass}
                             onChange={(e) => setConfirmarPass(e.target.value)}
                         />
+
                         <Boton
                             texto={cargando ? "Guardando..." : "Cambiar contraseña"}
                             variante="principal"
                             type="button"
                             onClick={cambiarContrasena}
                         />
+
                     </div>
                 </Modal>
             )}

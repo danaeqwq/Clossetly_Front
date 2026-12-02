@@ -17,39 +17,42 @@ export default function OlvidarContraseña() {
     const [, navigate] = useLocation();
 
     const [correo, setCorreo] = useState("");
-    const [alerta, setAlerta] = useState(false);
-    const [mensaje, setMensaje] = useState("");
+    const [alerta, setAlerta] = useState(null);
     const [cargando, setCargando] = useState(false);
 
     const solicitarCodigo = (e) => {
         e.preventDefault();
+
         if (!correo.trim()) {
-            setMensaje("Ingresá tu correo electrónico.");
-            setAlerta(true);
+            setAlerta({
+                titulo: "¡Falta tu correo!",
+                mensaje: "Ingresá tu correo electrónico."
+            });
             return;
         }
+
         setCargando(true);
+
         api.post("/api/recuperar-pass", {
             correo: correo.trim()
         })
             .then(() => {
-                navigate("/verificar-codigo", {
-                    state: {
-                        correo: correo.trim()
-                    }
-                });
-
+                localStorage.setItem("correoRecuperacion", correo.trim());
+                navigate("/verificar-codigo");
             })
             .catch((error) => {
                 if (error.response?.status === 404) {
-                    setMensaje("No se encontró ninguna cuenta asociada a ese correo electrónico.");
+                    setAlerta({
+                        titulo: "Correo no encontrado",
+                        mensaje: "No se encontró ninguna cuenta asociada a ese correo electrónico."
+                    });
                 } else {
-                    setMensaje(
-                        error.response?.data?.mensaje ||
-                        "Ocurrió un error al solicitar el código. Intentá nuevamente."
-                    );
+                    setAlerta({
+                        titulo: "Error al solicitar el código",
+                        mensaje: error.response?.data?.mensaje ||
+                            "Ocurrió un error al solicitar el código. Intentá nuevamente."
+                    });
                 }
-                setAlerta(true);
             })
             .finally(() => {
                 setCargando(false);
@@ -117,10 +120,10 @@ export default function OlvidarContraseña() {
 
             {alerta && (
                 <Alert
-                    titulo="No pudimos continuar"
-                    mensaje={mensaje}
+                    titulo={alerta.titulo}
+                    mensaje={alerta.mensaje}
                     textoBoton="Entendido"
-                    onClick={() => setAlerta(false)}
+                    onClick={() => setAlerta(null)}
                 />
             )}
 

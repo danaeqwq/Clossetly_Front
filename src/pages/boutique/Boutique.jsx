@@ -11,17 +11,17 @@ import TarjetaIntercambio from "../../componentes/tarjetaIntercambio/TarjetaInte
 import TarjetaVenta from "../../componentes/tarjetaVenta/TarjetaVenta";
 import Filtros from "../../componentes/filtros/Filtros";
 
-const filtrosBoutique = [
-    { valor: "intercambio", texto: "INTERCAMBIO", icono: "autorenew" },
-    { valor: "todos", texto: "TODOS", icono: "sell" },
-    { valor: "compra", texto: "COMPRA", icono: "shopping_basket" },
-];
+    const filtrosBoutique = [
+        { valor: "intercambio", texto: "INTERCAMBIO", icono: "autorenew" },
+        { valor: "todos", texto: "TODOS", icono: "sell" },
+        { valor: "compra", texto: "COMPRA", icono: "shopping_basket" },
+    ];
 
-export default function Boutique({
-    busqueda = "",
-    filtrosAbiertos = false,
-    onCerrarFiltros,
-}) {
+    export default function Boutique({
+        busqueda = "",
+        filtrosAbiertos = false,
+        onCerrarFiltros,
+    }) {
     const [, navigate] = useLocation();
 
     const [filtro, setFiltro] = useState("todos");
@@ -56,30 +56,28 @@ export default function Boutique({
             estilos: categoriasActivas,
         };
 
-        if (filtro === "compra" || filtro === "todos") {
+        if (filtro === "compra") {
             params.ordenPrecio = criterios.ordenPrecio;
         }
 
-        if (filtro === "intercambio" || filtro === "todos") {
+        if (filtro === "intercambio") {
             params.estadoMinimoAceptado = criterios.estadoMinimoAceptado;
             params.talleBuscado = criterios.talleBuscado;
             params.categoriasAceptadas = tiposAceptados;
         }
-
         const serializarParams = (params) => {
             const resultado = new URLSearchParams();
 
             Object.entries(params).forEach(([clave, valor]) => {
-                (Array.isArray(valor) ? valor : [valor]).forEach((item) => {
-                    if (item !== "" && item !== null && item !== undefined) {
+                const valores = Array.isArray(valor) ? valor : [valor];
+                valores.forEach((item) => {
+                    if (item !== "" && item != null) {
                         resultado.append(clave, item);
                     }
                 });
             });
-
             return resultado.toString();
         };
-
         Promise.all([
             api.get("/api/publicaciones/compra", {
                 headers: { Authorization: `Bearer ${token}` },
