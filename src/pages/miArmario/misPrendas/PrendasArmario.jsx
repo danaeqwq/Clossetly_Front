@@ -236,27 +236,17 @@ export default function PrendasArmario({
             return;
         }
 
-        if (prendaEnEdicion) {
-            guardarTipoPublicacion("venta");
-            return;
-        }
-
         guardarNuevaPrenda({ tipoPublicacion: "venta" });
     };
 
-    const guardarIntercambio = () => {
-        if (borradorPrenda.tiposAceptados.length === 0) {
-            setErrorCreacion("Seleccioná al menos un tipo de prenda aceptado.");
-            return;
-        }
+  const guardarIntercambio = () => {
+      if (borradorPrenda.tiposAceptados.length === 0) {
+          setErrorCreacion("Seleccioná al menos un tipo de prenda aceptado.");
+          return;
+      }
 
-        if (prendaEnEdicion) {
-            guardarTipoPublicacion("intercambio");
-            return;
-        }
-
-        guardarNuevaPrenda({ tipoPublicacion: "intercambio" });
-    };
+      guardarNuevaPrenda({ tipoPublicacion: "intercambio" });
+  };
 
     useEffect(() => {
         const obtenerFiltros = () => {
@@ -291,94 +281,7 @@ export default function PrendasArmario({
                 String(opcion[campo]).trim().toLowerCase() ===
                 String(valor).trim().toLowerCase()
         )?.[id];
-
-
         
-    const guardarTipoPublicacion = (tipoPublicacion) => {
-        const idPrenda = prendaEnEdicion.id;
-        const config = {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        };
-        let solicitud;
-        if (tipoPublicacion === "venta") {
-            solicitud = api.post(
-                "/api/publicaciones/compra",
-                {
-                    id_prenda: idPrenda,
-                    stock: Number(borradorPrenda.stock),
-                    precio_unitario: Number(borradorPrenda.precio),
-                },
-                config
-            );
-        } else {
-            const categoriaIds = borradorPrenda.tiposAceptados
-                .map((nombre) =>
-                    buscarId(categorias, "categoria", nombre, "id_categoria")
-                )
-                .filter((id) => id != null);
-
-            const estadoTodos =
-                borradorPrenda.estadoMinimo.trim().toUpperCase() === "TODOS";
-
-            const estadoId = estadoTodos
-                ? null
-                : buscarId(
-                    estados,
-                    "estado_prenda",
-                    borradorPrenda.estadoMinimo,
-                    "id_estado_prenda"
-                );
-
-            const talleId = buscarId(
-                talles,
-                "talla",
-                borradorPrenda.talleBuscado,
-                "id_talla"
-            );
-
-            if (!categoriaIds.length || !talleId || (!estadoId && !estadoTodos)) {
-                setErrorCreacion(
-                    "No se pudieron identificar las opciones del intercambio."
-                );
-                return;
-            }
-
-            solicitud = api.post(
-                "/api/publicaciones/intercambio",
-                {
-                    id_prenda: idPrenda,
-                    estado_MA: estadoId,
-                    talle_buscado: talleId,
-                    categoriasAceptadas: categoriaIds,
-                },
-                config
-            );
-        }
-
-        solicitud
-            .then(() => {
-                setPrendas((actuales) =>
-                    actuales.filter((prenda) => prenda.id !== idPrenda)
-                );
-
-                onPublicacionCreada?.();
-                cerrarAltaPrenda();
-            })
-            .catch((error) => {
-                console.error(
-                    "Error al crear la publicación:",
-                    error.response?.data || error.message || error
-                );
-
-                setErrorCreacion(
-                    error.response?.data?.mensaje ||
-                    "No se pudo crear la publicación. Intentá nuevamente."
-                );
-            });
-    };
-
     const guardarNuevaPrenda = (datosAdicionales = {}) => {
         const formulario = new FormData();
 

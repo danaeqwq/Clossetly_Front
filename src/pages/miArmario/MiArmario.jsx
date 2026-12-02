@@ -29,7 +29,6 @@ export default function MiArmario() {
     useEffect(() => {
         const parametros = new URLSearchParams(location);
         const abrir = parametros.get("abrirPropuestas");
-
         if (abrir === "true") {
             setSeccionActiva("publicaciones");
             setAbrirPropuestas(true);
@@ -84,7 +83,6 @@ export default function MiArmario() {
                     seleccionada={seccionActiva}
                     onChange={setSeccionActiva}
                 />
-
                 <div
                     className="MiArmario__accionesPrendas"
                     hidden={seccionActiva !== "prendas"}
