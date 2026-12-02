@@ -95,24 +95,21 @@ import Filtros from "../../componentes/filtros/Filtros";
         ])
             .then(([compra, intercambio]) => {
                 setProductos([
-                    ...(filtro === "intercambio" ? [] : compra.data.publicaciones),
-                    ...(filtro === "compra" ? [] : intercambio.data.publicaciones),
-                ]);
+                ...(filtro === "compra" || filtro === "todos"
+                    ? compra.data.publicaciones
+                    : []),
+
+                ...(filtro === "intercambio" || filtro === "todos"
+                    ? intercambio.data.publicaciones
+                    : []),
+            ]);
             })
             .catch((error) => {
-                if (error.response?.status === 401) {
-                    localStorage.removeItem("token");
-                    localStorage.removeItem("idUsuario");
-                    navigate("/login");
-                    return;
-                }
-
                 console.error("Error al obtener publicaciones:", error);
             });
 
     }, [filtro, criterios, colores, categoriasActivas, tiposAceptados, navigate]);
 
-    // Filtrar publicaciones según el texto ingresado en Header
     const textoBusqueda = busqueda.trim().toLowerCase();
 
     const productosFiltrados = productos.filter((producto) => {
@@ -134,7 +131,6 @@ import Filtros from "../../componentes/filtros/Filtros";
             producto.tipo === "intercambio"
                 ? `/detalles/intercambio/${producto.id}`
                 : `/detalles/venta/${producto.id}`;
-
         navigate(ruta);
     };
 

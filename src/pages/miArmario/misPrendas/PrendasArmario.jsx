@@ -173,11 +173,9 @@ export default function PrendasArmario({
     }
     
     if (modoSeleccionOutfit) {
-      alternarSeleccionPrenda(prenda);
+        alternarSeleccionPrenda(prenda);
     } else {
-      navigate("/detalles/prenda", {
-        state: { prenda },
-      });
+        navigate(`/detalles/prenda/${prenda.id}`);
     }
   };
 

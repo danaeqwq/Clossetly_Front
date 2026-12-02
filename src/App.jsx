@@ -147,7 +147,7 @@ export default function App() {
                                 <Terminos />
                             </Route>
 
-                            <Route path="/detalles/prenda">
+                            <Route path="/detalles/prenda/:id">
                                 <DetallePrenda />
                             </Route>
 

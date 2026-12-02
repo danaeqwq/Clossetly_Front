@@ -23,13 +23,7 @@ export default function DetalleVenta() {
 
     const agregarAlCarrito = () => {
         const token = localStorage.getItem("token");
-        if (!token) {
-            navigate("/login");
-            return;
-        }
-        api.post(
-            "/api/pedido-items",
-            {
+        api.post("/api/pedido-items",{
                 idPublicacion: producto.id
             },
             {
@@ -43,7 +37,6 @@ export default function DetalleVenta() {
             })
             .catch((error) => {
                 console.error("Error al agregar al carrito:", error);
-
                 alert(
                     error.response?.data?.mensaje ||
                     "No se pudo agregar el producto al carrito."
@@ -98,10 +91,9 @@ export default function DetalleVenta() {
     const productosRelacionados = productos
         .filter((item) => item.id !== producto.id)
         .map((item) => {
-            const coincidencias = (item.estilos || []).filter(
-                (estilo) => (producto.estilos || []).includes(estilo)
+            const coincidencias = (item.estilos || [])
+            .filter((estilo) => (producto.estilos || []).includes(estilo)
             ).length;
-
             return { ...item, coincidencias };
         })
         .sort((a, b) => b.coincidencias - a.coincidencias)

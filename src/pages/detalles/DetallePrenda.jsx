@@ -1,25 +1,59 @@
-
-import { useLocation } from "wouter";
+import { useEffect, useState } from "react";
+import { useRoute } from "wouter";
 import "./DetallePrenda.css";
 import "../../styles/variables.css";
 import "../../styles/global.css";
 import Ropa from "../../assets/Ropa__ejemplo.jpg";
 import Etiqueta from "../../assets/etiqueta.svg";
 import obtenerUrlImagen from "../../utils/obtenerUrlImagen";
+import api from "../../config/axios";
 
 export default function DetallePrenda() {
-    const [location] = useLocation();
-    const prenda = history.state?.prenda;
+    const [, params] = useRoute("/detalles/prenda/:id");
+    const id = params.id;
+    const [prenda, setPrenda] = useState(null);
+    const [cargando, setCargando] = useState(true);
+    const [error, setError] = useState("");
 
-    const imagen = prenda?.imagen ? obtenerUrlImagen(prenda.imagen) : Ropa;
+    useEffect(() => {
+        const token = localStorage.getItem("token");
+        api.get(`/api/prendas/${id}`, {
+            headers: {
+                Authorization: `Bearer ${token}`
+            }
+        })
+            .then((res) => {
+                setPrenda(res.data.prenda);
+            })
+            .catch((error) => {
+                console.error(error);
+                setError("No se encontraron los datos de la prenda.");
+            })
+            .finally(() => {
+                setCargando(false);
+            });
 
-    if (!prenda) {
+    }, [id]);
+
+    if (cargando) {
         return (
             <main className="DetallePrenda">
-                <p>No se encontraron los datos de la prenda.</p>
+                <p>Cargando prenda...</p>
             </main>
         );
     }
+
+    if (error || !prenda) {
+        return (
+            <main className="DetallePrenda">
+                <p>{error || "No se encontraron los datos de la prenda."}</p>
+            </main>
+        );
+    }
+
+    const imagen = prenda.imagen
+        ? obtenerUrlImagen(prenda.imagen)
+        : Ropa;
 
     return (
         <main className="DetallePrenda">
