@@ -274,14 +274,55 @@ export default function PrendasArmario({
         };
         obtenerFiltros();
     }, []);
+const obtenerDatosOutfit = datos => ({
+    nombre: datos.nombre,
+    descripcion: datos.descripcion,
+    privacidad: datos.privacidad ? 1 : 0,
+    temporada: datos.temporada,
+    ocasion: datos.ocasion,
+    genero: datos.genero,
+    prendas: datos.prendas.map(prenda => Number(prenda.id)),
+});
 
+const guardarOutfit = datos => {
+    if (!datos.temporada || !datos.ocasion || !datos.genero) {
+        setErrorCreacion("Completá la temporada, ocasión y género.");
+        return;
+    }
+
+    const datosBackend = obtenerDatosOutfit(datos);
+
+    api.post(
+        "/api/outfits",
+        datosBackend,
+        {
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        }
+    )
+        .then(() => {
+            cerrarCrearOutfit();
+            onOutfitCreado?.();
+        })
+        .catch(error => {
+            console.error(
+                "Error al crear el outfit:",
+                error.response?.data || error
+            );
+
+            setErrorCreacion(
+                error.response?.data?.mensaje ||
+                "No se pudo crear el outfit."
+            );
+        });
+};
     const buscarId = (opciones, campo, valor, id) =>
         opciones.find(
             (opcion) =>
                 String(opcion[campo]).trim().toLowerCase() ===
                 String(valor).trim().toLowerCase()
         )?.[id];
-        
     const guardarNuevaPrenda = (datosAdicionales = {}) => {
         const formulario = new FormData();
 
@@ -648,22 +689,13 @@ export default function PrendasArmario({
             )}
 
             {crearOutfitAbierto && (
-                <CrearOutfit
-                    prendas={prendasOutfit}
-                    onGuardar={(datos) => {
-                        if (!datos.temporada || !datos.ocasion || !datos.genero) {
-                            setErrorCreacion("Completá la temporada, ocasión y género.");
-                            return;
-                        }
-
-                        setErrorCreacion("");
-                        onOutfitCreado(datos);
-                        cerrarCrearOutfit();
-                    }}
-                    onClose={cerrarCrearOutfit}
-                    mensajeError={errorCreacion}
-                />
-            )}
+              <CrearOutfit
+                  prendas={prendasOutfit}
+                  onGuardar={guardarOutfit}
+                  onClose={cerrarCrearOutfit}
+                  mensajeError={errorCreacion}
+              />
+          )}
         </>
     );
 }

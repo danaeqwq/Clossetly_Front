@@ -1,7 +1,6 @@
 
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
-import api from "../../config/axios";
 import "./miArmario.css";
 import "../../styles/variables.css";
 import Select from "../../componentes/select/Select";
@@ -18,7 +17,6 @@ const opcionesArmario = [
 
 export default function MiArmario() {
     const [location] = useLocation();
-    const token = localStorage.getItem("token");
 
     const [seccionActiva, setSeccionActiva] = useState("publicaciones");
     const [abrirPropuestas, setAbrirPropuestas] = useState(false);
@@ -31,7 +29,6 @@ export default function MiArmario() {
         const abrir = parametros.get("abrirPropuestas");
         if (abrir === "true") {
             setSeccionActiva("publicaciones");
-            setAbrirPropuestas(true);
         }
     }, [location]);
 
@@ -41,37 +38,6 @@ export default function MiArmario() {
 
     const registrarAccionesPrendas = acciones => {
         setAccionesPrendas(acciones);
-    };
-
-    const obtenerDatosOutfit = datos => ({
-        nombre: datos.nombre,
-        descripcion: datos.descripcion,
-        privacidad: datos.privacidad ? 1 : 0,
-        temporada: datos.temporada,
-        ocasion: datos.ocasion,
-        genero: datos.genero,
-        prendas: datos.prendas.map(prenda => Number(prenda.id)),
-    });
-
-    const crearOutfit = datos => {
-        const datosBackend = obtenerDatosOutfit(datos);
-
-        api.post(
-            "/api/outfits",
-            datosBackend,
-            {
-                headers: {
-                    Authorization: `Bearer ${token}`,
-                },
-            }
-        )
-            .then(() => {
-                accionesPrendas?.onCancelar?.();
-                setOutfitCreado(true);
-            })
-            .catch(error => {
-                console.error("Error al crear el outfit:", error);
-            });
     };
 
     return (
@@ -128,25 +94,19 @@ export default function MiArmario() {
                     )}
                 </div>
             </div>
-
-            {/* PUBLICACIONES */}
             {seccionActiva === "publicaciones" && (
                 <PublicacionesArmario
                     abrirPropuestas={abrirPropuestas}
                     onPropuestasAbiertas={() => setAbrirPropuestas(false)}
                 />
             )}
-
-            {/* PRENDAS */}
             {seccionActiva === "prendas" && (
                 <PrendasArmario
-                    onPublicacionCreada={registrarPublicacion}
-                    onAccionesChange={registrarAccionesPrendas}
-                    onOutfitCreado={crearOutfit}
-                />
+                        onPublicacionCreada={registrarPublicacion}
+                        onAccionesChange={registrarAccionesPrendas}
+                        onOutfitCreado={() => setOutfitCreado(true)}
+                    />
             )}
-
-            {/* OUTFITS */}
             {seccionActiva === "outfits" && (
                 <OutfitsArmario />
             )}

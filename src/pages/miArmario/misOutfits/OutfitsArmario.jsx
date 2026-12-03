@@ -52,7 +52,7 @@ export default function OutfitsArmario() {
         genero: datos.genero,
         prendas: datos.prendas.map(prenda => Number(prenda.id)),
     });
-
+    
     const editarOutfit = datos => {
         const datosBackend = obtenerDatosOutfit(datos);
         const id = outfitEnEdicion.id;
