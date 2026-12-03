@@ -317,140 +317,103 @@ const guardarOutfit = datos => {
             );
         });
 };
-    const buscarId = (opciones, campo, valor, id) =>
-        opciones.find(
-            (opcion) =>
-                String(opcion[campo]).trim().toLowerCase() ===
-                String(valor).trim().toLowerCase()
-        )?.[id];
     const guardarNuevaPrenda = (datosAdicionales = {}) => {
-        const formulario = new FormData();
+    const formulario = new FormData();
 
-        formulario.append("nombre", borradorPrenda.nombre);
-        formulario.append("categoria", borradorPrenda.categoria);
-        formulario.append("talle", borradorPrenda.talle);
-        formulario.append("temporada", borradorPrenda.temporada);
-        formulario.append("ocasion", borradorPrenda.ocasion);
-        formulario.append("genero", borradorPrenda.genero);
-        formulario.append("estado", borradorPrenda.estado);
-        formulario.append("privacidad", borradorPrenda.privacidad ? "1" : "0");
-        formulario.append("colores", JSON.stringify(borradorPrenda.colores));
-        formulario.append("estilos", JSON.stringify(borradorPrenda.estilos));
-        formulario.append("imagen", borradorPrenda.imagen);
+    formulario.append("nombre", borradorPrenda.nombre);
+    formulario.append("categoria", borradorPrenda.categoria);
+    formulario.append("talle", borradorPrenda.talle);
+    formulario.append("temporada", borradorPrenda.temporada);
+    formulario.append("ocasion", borradorPrenda.ocasion);
+    formulario.append("genero", borradorPrenda.genero);
+    formulario.append("estado", borradorPrenda.estado);
+    formulario.append("privacidad", borradorPrenda.privacidad ? "1" : "0");
+    formulario.append("colores", JSON.stringify(borradorPrenda.colores));
+    formulario.append("estilos", JSON.stringify(borradorPrenda.estilos));
+    formulario.append("imagen", borradorPrenda.imagen);
 
-        const config = {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-        };
-
-        api.post("/api/prendas", formulario, config)
-            .then((respuesta) => {
-                const idPrenda = respuesta.data.id_prenda;
-
-                const prendaGuardada = {
-                    ...borradorPrenda,
-                    ...datosAdicionales,
-                    id: idPrenda,
-                    imagen: obtenerUrlImagen(respuesta.data.imagen),
-                };
-
-                if (datosAdicionales.tipoPublicacion === "venta") {
-                    return api.post(
-                        "/api/publicaciones/compra",
-                        {
-                            id_prenda: idPrenda,
-                            stock: Number(borradorPrenda.stock),
-                            precio_unitario: Number(borradorPrenda.precio),
-                        },
-                        config
-                    )
-                        .then((respuesta) => ({
-                            ...prendaGuardada,
-                            id: respuesta.data.id,
-                            idPrenda,
-                        }));
-                }
-
-                if (datosAdicionales.tipoPublicacion === "intercambio") {
-                    const categoriaIds = borradorPrenda.tiposAceptados
-                        .map((nombre) =>
-                            buscarId(categorias, "categoria", nombre, "id_categoria")
-                        )
-                        .filter((id) => id != null);
-
-                    const estadoTodos =
-                        borradorPrenda.estadoMinimo.trim().toUpperCase() === "TODOS";
-
-                    const estadoId = estadoTodos
-                        ? null
-                        : buscarId(
-                            estados,
-                            "estado_prenda",
-                            borradorPrenda.estadoMinimo,
-                            "id_estado_prenda"
-                        );
-
-                    const talleId = buscarId(
-                        talles,
-                        "talla",
-                        borradorPrenda.talleBuscado,
-                        "id_talla"
-                    );
-
-                    if (!categoriaIds.length || !talleId || (!estadoId && !estadoTodos)) {
-                        throw new Error(
-                            "No se pudieron identificar las opciones del intercambio"
-                        );
-                    }
-
-                    return api.post(
-                        "/api/publicaciones/intercambio",
-                        {
-                            id_prenda: idPrenda,
-                            estado_MA: estadoId,
-                            talle_buscado: talleId,
-                            categoriasAceptadas: categoriaIds,
-                        },
-                        config
-                    )
-                        .then((respuesta) => ({
-                            ...prendaGuardada,
-                            id: respuesta.data.id,
-                            idPrenda,
-                        }));
-                }
-
-                return prendaGuardada;
-            })
-            .then((prendaGuardada) => {
-                if (datosAdicionales.tipoPublicacion) {
-                    onPublicacionCreada?.();
-                } else {
-                    setPrendas((actuales) => [...actuales, prendaGuardada]);
-
-                    setCategoriasAbiertas((actuales) =>
-                        actuales.includes(prendaGuardada.categoria)
-                            ? actuales
-                            : [...actuales, prendaGuardada.categoria]
-                    );
-                }
-
-                cerrarAltaPrenda();
-            })
-            .catch((error) => {
-                console.error(
-                    "Error al guardar:",
-                    error.response?.data || error.message || error
-                );
-
-                setErrorCreacion(
-                    error.response?.data?.mensaje ||
-                    error.message ||
-                    "No se pudo guardar la prenda."
-                );
-            });
+    const config = {
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
     };
+
+    api.post("/api/prendas", formulario, config)
+        .then((respuesta) => {
+            const idPrenda = respuesta.data.id_prenda;
+
+            const prendaGuardada = {
+                ...borradorPrenda,
+                ...datosAdicionales,
+                id: idPrenda,
+                imagen: obtenerUrlImagen(respuesta.data.imagen),
+            };
+
+            if (datosAdicionales.tipoPublicacion === "venta") {
+                return api.post(
+                    "/api/publicaciones/compra",
+                    {
+                        id_prenda: idPrenda,
+                        stock: Number(borradorPrenda.stock),
+                        precio_unitario: Number(borradorPrenda.precio),
+                    },
+                    config
+                )
+                    .then((respuesta) => ({
+                        ...prendaGuardada,
+                        id: respuesta.data.id,
+                        idPrenda,
+                    }));
+            }
+
+            if (datosAdicionales.tipoPublicacion === "intercambio") {
+                return api.post(
+                    "/api/publicaciones/intercambio",
+                    {
+                        id_prenda: idPrenda,
+                        estadoMinimo: borradorPrenda.estadoMinimo,
+                        talleBuscado: borradorPrenda.talleBuscado,
+                        categoriasAceptadas: borradorPrenda.tiposAceptados,
+                    },
+                    config
+                )
+                    .then((respuesta) => ({
+                        ...prendaGuardada,
+                        id: respuesta.data.id,
+                        idPrenda,
+                    }));
+            }
+
+            return prendaGuardada;
+        })
+        .then((prendaGuardada) => {
+            if (datosAdicionales.tipoPublicacion) {
+                onPublicacionCreada?.();
+            } else {
+                setPrendas((actuales) => [...actuales, prendaGuardada]);
+
+                setCategoriasAbiertas((actuales) =>
+                    actuales.includes(prendaGuardada.categoria)
+                        ? actuales
+                        : [...actuales, prendaGuardada.categoria]
+                );
+            }
+
+            cerrarAltaPrenda();
+        })
+        .catch((error) => {
+            console.error(
+                "Error al guardar:",
+                error.response?.data || error.message || error
+            );
+
+            setErrorCreacion(
+                error.response?.data?.mensaje ||
+                error.message ||
+                "No se pudo guardar la prenda."
+            );
+        });
+};
 
     const guardarEdicion = () => {
         if (!prendaEnEdicion) return;
